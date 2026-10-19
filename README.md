@@ -1,37 +1,9 @@
 # controlresell-ui
 
-Shared components library for Compose Multiplatform, used for ControlResell apps.
+Bibliothèque de composants partagés pour Compose Multiplatform, utilisée par les applications ControlResell.
 
-## Installation
+Installation, thème et stories : [page du domaine](https://github.com/guimauvedigital/controlresell-domain/blob/main/domains/client-apps/bibliotheque-ui.md).
 
-To use this component library, add the following to your `build.gradle.kts`:
-
-```kotlin
-dependencies {
-    implementation("com.controlresell:ui:0.2.2")
-}
-```
-
-## Usage
-
-First, wrap your application in a `ControlResellTheme`:
-
-```kotlin
-@Composable
-fun App() {
-    ControlResellTheme {
-        // Your app content here
-    }
-}
-```
-
-Then, you can use the provided components.
-
-## Storytale
-
-- [View Storytale Web](https://ui.controlresell.com)
-- Run the desktop app locally:
-
-```
-./gradlew desktopStoriesRun
+```bash
+./gradlew desktopStoriesRun   # stories en local
 ```
