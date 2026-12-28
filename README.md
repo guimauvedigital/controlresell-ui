@@ -1,37 +1,14 @@
 # controlresell-ui
 
-Shared components library for Compose Multiplatform, used for ControlResell apps.
-
-## Installation
-
-To use this component library, add the following to your `build.gradle.kts`:
+Compose Multiplatform component library of ControlResell (Android, iOS, desktop, JS, Wasm). Components and usage: [ui.controlresell.com](https://ui.controlresell.com).
 
 ```kotlin
-dependencies {
-    implementation("com.controlresell:ui:0.2.2")
-}
+implementation("com.controlresell:ui:0.3.0") // then wrap your app in ControlResellTheme { }
 ```
 
-## Usage
-
-First, wrap your application in a `ControlResellTheme`:
-
-```kotlin
-@Composable
-fun App() {
-    ControlResellTheme {
-        // Your app content here
-    }
-}
-```
-
-Then, you can use the provided components.
-
-## Storytale
-
-- [View Storytale Web](https://ui.controlresell.com)
-- Run the desktop app locally:
+The targets above are those of `main`: the published 0.3.0 has no Wasm target and still ships `iosX64`.
 
 ```
-./gradlew desktopStoriesRun
+./gradlew build             # build and test every target
+./gradlew desktopStoriesRun # the stories (also jsBrowserStoriesDevelopmentRun, wasmJsBrowserStoriesDevelopmentRun)
 ```

@@ -1,0 +1,30 @@
+[versions]
+kotlin = "2.4.20"
+agp = "9.4.1"
+# 1.12.2 and not 1.13: the Storytale fork uses a Compose Gradle plugin class removed in 1.13.
+compose-multiplatform = "1.12.2"
+# The Hot Reload version Compose Multiplatform 1.12.2 declares (1.3.0 goes with Compose 1.13).
+compose-hot-reload = "1.2.0"
+# Maintained fork of Kotlin/Storytale on Maven Central, until an official Storytale supports Kotlin 2.4.
+storytale = "0.0.7"
+maven = "0.37.0"
+android-compileSdk = "37"
+android-minSdk = "26"
+phosphor-icon = "1.0.0"
+
+[plugins]
+multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-hot-reload = { id = "org.jetbrains.compose.hot-reload", version.ref = "compose-hot-reload" }
+storytale = { id = "io.github.aryapreetam.storytale", version.ref = "storytale" }
+maven = { id = "com.vanniktech.maven.publish", version.ref = "maven" }
+
+[libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+phosphor-icon = { module = "com.adamglin:phosphor-icon", version.ref = "phosphor-icon" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }

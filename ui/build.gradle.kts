@@ -1,9 +1,8 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.hot.reload)
@@ -12,16 +11,12 @@ plugins {
 }
 
 mavenPublishing {
-    publishing {
-        repositories {
-            publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
-        }
-    }
+    publishToMavenCentral()
     signAllPublications()
     pom {
         name.set("controlresell-ui")
         description.set("Shared UI components for ControlResell.")
-        url.set("https://github.com/guimauvedigital/controlresell-ui")
+        url.set("https://github.com/controlresell/ui")
 
         licenses {
             license {
@@ -38,16 +33,26 @@ mavenPublishing {
             }
         }
         scm {
-            url.set("https://github.com/guimauvedigital/controlresell-ui.git")
+            url.set("https://github.com/controlresell/ui.git")
         }
     }
 }
 
 kotlin {
+    jvmToolchain(21)
+
+    android {
+        namespace = "com.controlresell.ui"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        androidResources {
+            enable = true
+        }
+    }
+
     listOf(
-        iosX64(),
         iosArm64(),
-        iosSimulatorArm64()
+        iosSimulatorArm64(),
     ).forEach { iosTarget ->
         iosTarget.binaries.framework {
             baseName = "ControlResellUI"
@@ -56,24 +61,20 @@ kotlin {
         }
     }
 
-    androidTarget()
-
     jvm("desktop")
 
     js {
-        browser {
-            commonWebpackConfig {
-                outputFileName = "composeApp.js"
-                devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
-                    static = (static ?: mutableListOf()).apply {
-                        add(project.projectDir.path)
-                    }
-                }
-            }
-        }
+        browser()
         binaries.executable()
     }
 
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
+
+    // Explicit: the Storytale plugin adds dependsOn edges, which otherwise turn the default hierarchy off.
     applyDefaultHierarchyTemplate()
 
     sourceSets {
@@ -82,90 +83,21 @@ kotlin {
                 optIn("org.jetbrains.compose.resources.ExperimentalResourceApi")
             }
         }
-        val commonMain by getting {
-            dependencies {
-                implementation(compose.runtime)
-                implementation(compose.ui)
-                implementation(compose.foundation)
-                implementation(compose.components.resources)
+        commonMain.dependencies {
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.components.resources)
 
-                api(libs.phosphoricon)
-            }
+            api(libs.phosphor.icon)
         }
-
-        val commonTest by getting {
-            dependencies {
-                implementation(kotlin("test"))
-            }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
         }
-
-        val androidMain by getting {
-            dependencies {
-                implementation(libs.androidx.appcompat)
-                implementation(libs.androidx.activity.compose)
-                implementation(libs.compose.uitooling)
-            }
-        }
-
-        val desktopMain by getting {
-            dependencies {
-                implementation(compose.desktop.common)
-                implementation(compose.desktop.currentOs)
-            }
-        }
-
-        val jsMain by getting {
-            dependencies {
-                implementation(compose.html.core)
-            }
-        }
-
-        val iosMain by getting {
-            dependencies {
-            }
-        }
-
-    }
-}
-
-android {
-    namespace = "com.controlresell.ui"
-    compileSdk = 35
-
-    buildFeatures {
-        compose = true
-    }
-    defaultConfig {
-        minSdk = 26
-    }
-    sourceSets["main"].apply {
-        manifest.srcFile("src/androidMain/AndroidManifest.xml")
-        res.srcDirs("src/androidMain/resources")
-        resources.srcDirs("src/commonMain/resources")
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
     }
 }
 
 compose.resources {
     publicResClass = true
     packageOfResClass = "com.controlresell.ui"
-}
-
-compose.desktop {
-    application {
-        mainClass = "MainKt"
-
-        nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.controlresell.ui"
-            packageVersion = "1.0.0"
-        }
-    }
-}
-
-compose.web {
-
 }
