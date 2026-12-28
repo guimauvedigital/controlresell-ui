@@ -16,7 +16,7 @@ mavenPublishing {
     pom {
         name.set("controlresell-ui")
         description.set("Shared UI components for ControlResell.")
-        url.set("https://github.com/guimauvedigital/controlresell-ui")
+        url.set("https://github.com/controlresell/ui")
 
         licenses {
             license {
@@ -33,7 +33,7 @@ mavenPublishing {
             }
         }
         scm {
-            url.set("https://github.com/guimauvedigital/controlresell-ui.git")
+            url.set("https://github.com/controlresell/ui.git")
         }
     }
 }
