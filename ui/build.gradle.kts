@@ -74,6 +74,9 @@ kotlin {
         binaries.executable()
     }
 
+    // Explicit: the Storytale plugin adds dependsOn edges, which otherwise turn the default hierarchy off.
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
         all {
             languageSettings {

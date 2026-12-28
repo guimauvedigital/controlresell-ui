@@ -3,6 +3,7 @@ kotlin = "2.4.20"
 agp = "9.4.1"
 # 1.12.2 and not 1.13: the Storytale fork uses a Compose Gradle plugin class removed in 1.13.
 compose-multiplatform = "1.12.2"
+# The Hot Reload version Compose Multiplatform 1.12.2 declares (1.3.0 goes with Compose 1.13).
 compose-hot-reload = "1.2.0"
 # Maintained fork of Kotlin/Storytale on Maven Central, until an official Storytale supports Kotlin 2.4.
 storytale = "0.0.7"
