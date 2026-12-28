@@ -49,8 +49,5 @@ helm/*/charts
 ### Mac OS ###
 .DS_Store
 
-### JS ###
-yarn.lock
-
 ### Config envrc ###
 .envrc
