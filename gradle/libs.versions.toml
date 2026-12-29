@@ -8,6 +8,7 @@ compose-hot-reload = "1.2.0"
 # Maintained fork of Kotlin/Storytale on Maven Central, until an official Storytale supports Kotlin 2.4.
 storytale = "0.0.7"
 maven = "0.37.0"
+pkg = "0.1.3"
 android-compileSdk = "37"
 android-minSdk = "26"
 phosphor-icon = "1.0.0"
@@ -20,6 +21,7 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 compose-hot-reload = { id = "org.jetbrains.compose.hot-reload", version.ref = "compose-hot-reload" }
 storytale = { id = "io.github.aryapreetam.storytale", version.ref = "storytale" }
 maven = { id = "com.vanniktech.maven.publish", version.ref = "maven" }
+pkg = { id = "digital.guimauve.pkg", version.ref = "pkg" }
 
 [libraries]
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }

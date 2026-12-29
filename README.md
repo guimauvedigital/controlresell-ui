@@ -12,3 +12,17 @@ The targets above are those of `main`: the published 0.3.0 has no Wasm target an
 ./gradlew build             # build and test every target
 ./gradlew desktopStoriesRun # the stories (also jsBrowserStoriesDevelopmentRun, wasmJsBrowserStoriesDevelopmentRun)
 ```
+
+## Publishing
+
+Publishing is done by hand, never from CI.
+
+```
+./gradlew publishToMavenLocal -PpkgDev                   # development on a branch or a pull request (consume with mavenLocal())
+./gradlew publishAllPublicationsToPkgRepository -PpkgDev # private pkg registry, ONLY from main once everything is merged
+./gradlew publishAndReleaseToMavenCentral                # Maven Central, about once a month, base version
+```
+
+With `-PpkgDev` the version is `<base>-dev.<yyyyMMddHHmm>` (UTC), for example `0.3.0-dev.202612291530`, so it never collides with a Central release.
+The pkg repository is `https://pkg.guimauve.digital/maven2`, with the `pkgUsername` / `pkgPassword` Gradle properties (or `PKG_USERNAME` / `PKG_PASSWORD`).
+Latest development version: read `maven-metadata.xml` under `com/controlresell/ui/` on that repository.
