@@ -26,3 +26,5 @@ Publishing is done by hand, never from CI.
 With `-PpkgDev` the version is `<base>-dev.<yyyyMMddHHmm>` (UTC), for example `0.3.0-dev.202612291530`, so it never collides with a Central release.
 The pkg repository is `https://pkg.guimauve.digital/maven2`, with the `pkgUsername` / `pkgPassword` Gradle properties (or `PKG_USERNAME` / `PKG_PASSWORD`).
 Latest development version: read `maven-metadata.xml` under `com/controlresell/ui/` on that repository.
+
+Publications are signed, so the signing keys must be configured on the machine. `-PpkgDev` cannot be combined with a Maven Central task, and two publications in the same minute give the same version.
