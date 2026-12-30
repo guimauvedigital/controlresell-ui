@@ -43,33 +43,36 @@ val MenuItem by story {
     ControlResellTheme(darkTheme = dark) {
         val text by parameter("Text")
         val actionText by parameter("ActionText")
+        val fontScale by parameter(1f)
 
-        Column(
-            modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())
-        ) {
-            MenuItem(
-                label = text,
-                label2 = "Label 2",
-                actionLabel = actionText,
-                cardStyle = LocalCardStyle.current.copy(
-                    roundedCorners = TopRoundedCorners,
-                ),
-            )
-            MenuItem(
-                label = text,
-                label2 = "Label 2",
-                actionLabel = actionText,
-                cardStyle = BorderedCardStyle.copy(
-                    roundedCorners = BottomRoundedCorners,
-                    borderVisibility = TopBorders,
-                ),
-            )
-            Spacer(Modifier.height(16.dp))
-            MenuItem(
-                label = text,
-                label2 = "Label 2",
-                actionLabel = actionText,
-            )
+        FontScale(fontScale) {
+            Column(
+                modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())
+            ) {
+                MenuItem(
+                    label = text,
+                    label2 = "Label 2",
+                    actionLabel = actionText,
+                    cardStyle = LocalCardStyle.current.copy(
+                        roundedCorners = TopRoundedCorners,
+                    ),
+                )
+                MenuItem(
+                    label = text,
+                    label2 = "Label 2",
+                    actionLabel = actionText,
+                    cardStyle = BorderedCardStyle.copy(
+                        roundedCorners = BottomRoundedCorners,
+                        borderVisibility = TopBorders,
+                    ),
+                )
+                Spacer(Modifier.height(16.dp))
+                MenuItem(
+                    label = text,
+                    label2 = "Label 2",
+                    actionLabel = actionText,
+                )
+            }
         }
     }
 }

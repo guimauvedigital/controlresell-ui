@@ -1,5 +1,10 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
@@ -30,7 +35,15 @@ fun ActivityIndicator(
         )
     )
 
-    Canvas(modifier = modifier.size(size)) {
+    val loadingDescription = stringResource(Res.string.activity_indicator_loading)
+    Canvas(
+        modifier = modifier
+            .semantics {
+                contentDescription = loadingDescription
+                progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+            }
+            .size(size)
+    ) {
         val radius = size.toPx() / 2f
         val segmentAngle = 360f / style.segmentCount
         val segmentLength = radius / 2f

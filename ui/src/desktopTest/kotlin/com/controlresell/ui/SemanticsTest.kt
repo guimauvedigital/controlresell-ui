@@ -1,0 +1,229 @@
+package com.controlresell.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.unit.dp
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Bold
+import com.adamglin.phosphoricons.bold.House
+import com.adamglin.phosphoricons.bold.PaperPlaneTilt
+import java.util.Locale
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/**
+ * Role, state, description and touch zone of each interactive component, read from the semantics tree.
+ *
+ * A touch zone is proven by a tap that lands outside the drawn bounds of the element, half a dp inside a 44 dp
+ * square centred on it. Compose UI gives the zone itself: a touch near an element that has a pointer input reaches
+ * it, up to `ViewConfiguration.minimumTouchTargetSize` (48 dp by default on every target), without changing the
+ * layout. This test fails if a change of layout or of Compose takes it away.
+ */
+@OptIn(ExperimentalTestApi::class)
+class SemanticsTest {
+
+    private lateinit var locale: Locale
+
+    @BeforeTest
+    fun englishSystem() {
+        locale = Locale.getDefault()
+        Locale.setDefault(Locale.ENGLISH)
+    }
+
+    @AfterTest
+    fun restoreSystem() {
+        Locale.setDefault(locale)
+    }
+
+    private fun hasRole(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
+
+    private fun ComposeUiTest.themed(content: @Composable () -> Unit) = setContent {
+        ControlResellTheme(darkTheme = true) {
+            // Room around the element, so that taps outside its bounds land on nothing else.
+            Box(Modifier.padding(48.dp)) { content() }
+        }
+    }
+
+    @Test
+    fun buttonIsAButton() = runComposeUiTest {
+        var clicks = 0
+        themed { Button(text = "Save", modifier = Modifier.testTag("button"), onClick = { clicks++ }) }
+        onNodeWithTag("button")
+            .assert(hasRole(Role.Button))
+            .assertHasClickAction()
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Disabled))
+            .performClick()
+        assertEquals(1, clicks)
+        // The text is the name of the button, not a second label of its action.
+        onNodeWithText("Save").assertIsDisplayed()
+    }
+
+    @Test
+    fun disabledButtonIsDisabled() = runComposeUiTest {
+        themed { Button(text = "Save", enabled = false, modifier = Modifier.testTag("button"), onClick = {}) }
+        onNodeWithTag("button").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Disabled))
+    }
+
+    @Test
+    fun switchIsAToggleWithA44DpZone() = runComposeUiTest {
+        themed {
+            var on by remember { mutableStateOf(false) }
+            Switch(value = on, onValueChange = { on = it }, modifier = Modifier.testTag("switch"))
+        }
+        val switch = onNodeWithTag("switch").assert(hasRole(Role.Switch)).assertIsOff()
+        // 30 dp high: a tap 6.5 dp above the track still toggles it.
+        switch.performTouchInput { click(Offset(width / 2f, -6.5.dp.toPx())) }
+        switch.assertIsOn()
+    }
+
+    @Test
+    fun checkboxIsAToggleWithoutIconDescription() = runComposeUiTest {
+        themed {
+            var checked by remember { mutableStateOf(false) }
+            Checkbox(
+                value = checked,
+                onValueChange = { checked = it },
+                shape = CheckboxShape.Square,
+                modifier = Modifier.testTag("checkbox"),
+            )
+        }
+        val checkbox = onNodeWithTag("checkbox").assert(hasRole(Role.Checkbox)).assertIsOff()
+        // 20 dp wide: a tap 11.5 dp to its left still toggles it.
+        checkbox.performTouchInput { click(Offset(-11.5.dp.toPx(), height / 2f)) }
+        checkbox.assertIsOn()
+        // The zone is bounded: 30 dp away, nothing happens.
+        checkbox.performTouchInput { click(Offset(-30.dp.toPx(), height / 2f)) }
+        checkbox.assertIsOn()
+        checkbox.assert(SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On))
+        onAllNodesWithContentDescription("Checked", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun optionButtonAnnouncesItsSelection() = runComposeUiTest {
+        var clicks = 0
+        themed {
+            Row {
+                OptionButton(
+                    icon = PhosphorIcons.Bold.PaperPlaneTilt,
+                    selected = true,
+                    onClick = { clicks++ },
+                    bubbleModifier = Modifier.testTag("selected"),
+                )
+                OptionButton(text = "Plain", onClick = {}, bubbleModifier = Modifier.testTag("plain"))
+            }
+        }
+        val selected = onNodeWithTag("selected").assert(hasRole(Role.Button)).assertIsSelected()
+        onNodeWithTag("plain")
+            .assert(hasRole(Role.Button))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
+        // Icon only, 40 dp: a tap 1.5 dp above the bubble still reaches it.
+        selected.performTouchInput { click(Offset(width / 2f, -1.5.dp.toPx())) }
+        assertEquals(1, clicks)
+    }
+
+    @Test
+    fun navigationBarItemIsASelectedTab() = runComposeUiTest {
+        themed {
+            Row {
+                NavigationBarItem(label = "Home", icon = PhosphorIcons.Bold.House, selected = true, onClick = {})
+                NavigationBarItem(label = "Sales", icon = PhosphorIcons.Bold.House, selected = false, onClick = {})
+            }
+        }
+        onNodeWithText("Home").assert(hasRole(Role.Tab)).assertIsSelected()
+        onNodeWithText("Sales").assert(hasRole(Role.Tab)).assertIsNotSelected()
+    }
+
+    @Test
+    fun navigationHeaderTitleIsAHeading() = runComposeUiTest {
+        themed { NavigationHeader(title = "Settings") }
+        onNodeWithText("Settings").assert(isHeading())
+    }
+
+    @Test
+    fun backButtonIsAButtonWithA44DpZone() = runComposeUiTest {
+        var backs = 0
+        themed { BackButton(onBack = { backs++ }, modifier = Modifier.testTag("back")) }
+        val back = onNodeWithTag("back").assert(hasRole(Role.Button)).assertContentDescriptionEquals("Back")
+        // 40 dp high: a tap 1.5 dp above it still goes back.
+        back.performTouchInput { click(Offset(width / 2f, -1.5.dp.toPx())) }
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun badgeDeleteIsAButtonWithA44DpZone() = runComposeUiTest {
+        var deletes = 0
+        themed { Badge(color = DarkColorScheme.primary, text = "Nike", deletable = { deletes++ }) }
+        val delete = onNodeWithContentDescription("Delete badge").assert(hasRole(Role.Button))
+        // 20 dp icon: a tap 11.5 dp to its right, in the padding of the badge, still deletes.
+        delete.performTouchInput { click(Offset(width + 11.5.dp.toPx(), height / 2f)) }
+        assertEquals(1, deletes)
+    }
+
+    @Test
+    fun inputClearIsAButtonWithA44DpZone() = runComposeUiTest {
+        var clears = 0
+        themed { Input(value = "Text", onValueChange = {}, onClear = { clears++ }) }
+        val clear = onNodeWithContentDescription("Clear").assert(hasRole(Role.Button))
+        // 20 dp icon: a tap 11.5 dp to its right, in the padding of the field, still clears.
+        clear.performTouchInput { click(Offset(width + 11.5.dp.toPx(), height / 2f)) }
+        assertEquals(1, clears)
+    }
+
+    @Test
+    fun menuItemIsAButtonWithADecorativeChevron() = runComposeUiTest {
+        themed { MenuItem(label = "Account", onClick = {}, modifier = Modifier.testTag("item")) }
+        onNodeWithTag("item").assert(hasRole(Role.Button)).assertHasClickAction()
+        onAllNodesWithContentDescription("Next", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun activityIndicatorIsAnIndeterminateProgress() = runComposeUiTest {
+        themed { ActivityIndicator(size = 20.dp, modifier = Modifier.testTag("loading")) }
+        onNodeWithTag("loading")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate))
+            .assertContentDescriptionEquals("Loading")
+    }
+
+    @Test
+    fun bannerIsAPoliteLiveRegion() = runComposeUiTest {
+        themed { Banner(style = InfoBannerStyle, title = "Sync", description = "Done", modifier = Modifier.testTag("banner")) }
+        onNodeWithTag("banner").assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+    }
+}

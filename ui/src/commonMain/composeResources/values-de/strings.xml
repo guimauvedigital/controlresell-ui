@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back_button_description">Zurück</string>
+    <string name="clear_button_description">Löschen</string>
+    <string name="badge_delete_button_description">Badge löschen</string>
+    <string name="dropdown_menu_select">Auswählen</string>
+    <string name="dropdown_menu_search">Suchen…</string>
+    <string name="dropdown_menu_no_items">Keine Einträge gefunden</string>
+    <string name="dropdown_menu_popular">Beliebt</string>
+    <string name="activity_indicator_loading">Wird geladen</string>
+    <plurals name="dropdown_menu_maximum_choices_number">
+        <item quantity="one">Maximal %1$d Auswahl</item>
+        <item quantity="other">Maximal %1$d Auswahlen</item>
+    </plurals>
+</resources>

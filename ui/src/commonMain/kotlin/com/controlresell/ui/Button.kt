@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -51,7 +52,7 @@ fun Button(
             .clickable(
                 enabled = enabled && !loading,
                 onClick = onClick,
-                onClickLabel = text,
+                role = Role.Button,
                 interactionSource = interactionSource,
                 indication = null, // we use opacity animation instead
             )

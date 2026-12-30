@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -35,6 +37,7 @@ fun OptionButton(
     loading: Boolean = false,
     badgeCount: Int? = null,
     iconLabel: (@Composable (Modifier) -> Unit)? = null,
+    selected: Boolean? = null,
 ) {
 
     val interactionSource = remember { MutableInteractionSource() }
@@ -54,17 +57,26 @@ fun OptionButton(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val action = if (selected != null) Modifier.selectable(
+            selected = selected,
+            enabled = enabled && !loading,
+            role = Role.Button,
+            indication = null,
+            interactionSource = interactionSource,
+            onClick = { onClick?.invoke() }
+        ) else Modifier.clickable(
+            enabled = enabled && !loading,
+            role = Role.Button,
+            indication = null,
+            interactionSource = interactionSource,
+            onClick = { onClick?.invoke() }
+        )
         Box(
             modifier = bubbleModifier
                 .clip(CircleShape)
                 .background(baseColor)
                 .border(2.dp, style.borderColor, CircleShape)
-                .clickable(
-                    enabled = enabled && !loading,
-                    indication = null,
-                    interactionSource = interactionSource,
-                    onClick = { onClick?.invoke() }
-                ),
+                .then(action),
             contentAlignment = Alignment.Center
         ) {
             Row(
