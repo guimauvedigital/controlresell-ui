@@ -3,6 +3,7 @@ package com.controlresell.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,6 +49,9 @@ object ControlResellTheme {
     val motion: ControlResellMotion
         @Composable @ReadOnlyComposable get() = LocalMotion.current
 
+    val windowSize: WindowSize
+        @Composable @ReadOnlyComposable get() = LocalWindowSize.current
+
 }
 
 /**
@@ -55,6 +59,11 @@ object ControlResellTheme {
  *
  * The theme follows the system by default. Pass [darkTheme] to force a mode, for example
  * `ControlResellTheme(darkTheme = true) { … }` for a host that is dark only.
+ *
+ * It fills the space it is given. The outermost theme measures that space to provide [LocalWindowSize]; a theme
+ * nested in it keeps the size measured outside. The outermost theme lays out its content with a
+ * `BoxWithConstraints`, which throws if a parent asks it for its intrinsic size (`Modifier.height(IntrinsicSize.Min)`
+ * around the theme): place the theme outside such a layout.
  */
 @Composable
 fun ControlResellTheme(
@@ -84,8 +93,23 @@ fun ControlResellTheme(
                 LocalNavigationHeaderStyle provides DefaultNavigationHeaderStyle,
                 LocalTimelineItemStyle provides DefaultTimelineItemStyle,
             ) {
-                Box(Modifier.fillMaxSize().background(colors.background)) {
-                    content()
+                val modifier = Modifier.fillMaxSize().background(colors.background)
+                if (LocalWindowSizeMeasured.current) {
+                    Box(modifier) { content() }
+                } else {
+                    BoxWithConstraints(modifier) {
+                        val size = measuredWindowSize(
+                            maxWidth.takeIf { constraints.hasBoundedWidth },
+                            maxHeight.takeIf { constraints.hasBoundedHeight },
+                            LocalWindowSize.current,
+                        )
+                        CompositionLocalProvider(
+                            LocalWindowSize provides size,
+                            LocalWindowSizeMeasured provides true,
+                        ) {
+                            content()
+                        }
+                    }
                 }
             }
         }
