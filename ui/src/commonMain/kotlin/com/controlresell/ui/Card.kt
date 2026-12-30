@@ -1,5 +1,11 @@
 package com.controlresell.ui
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -30,6 +36,7 @@ fun Card(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onLayout: ((IntSize) -> Unit)? = null,
+    onLongClickLabel: String? = null,
     content: @Composable () -> Unit,
 ) {
 
@@ -72,16 +79,20 @@ fun Card(
                 }
             }
             .then(
-                if (onClick != null || onLongClick != null) {
-                    Modifier.combinedClickable(
+                when {
+                    onClick != null -> Modifier.combinedClickable(
                         interactionSource = interactionSource,
                         indication = null, // we use opacity animation instead
                         enabled = enabled,
-                        role = if (onClick != null) Role.Button else null,
-                        onClick = { onClick?.invoke() },
+                        role = Role.Button,
+                        onLongClickLabel = onLongClickLabel,
+                        onClick = onClick,
                         onLongClick = onLongClick,
                     )
-                } else Modifier
+
+                    onLongClick != null -> Modifier.longClickOnly(enabled, onLongClickLabel, interactionSource, onLongClick)
+                    else -> Modifier
+                }
             )
             .padding(style.paddingValues)
     ) {
@@ -114,3 +125,29 @@ fun Card(
     }
 
 }
+
+/**
+ * A long click without a click: unlike `combinedClickable`, it exposes no click action that would do nothing, so a
+ * screen reader offers the long click only.
+ */
+private fun Modifier.longClickOnly(
+    enabled: Boolean,
+    label: String?,
+    interactionSource: MutableInteractionSource,
+    action: () -> Unit,
+): Modifier = this
+    .semantics {
+        if (enabled) onLongClick(label = label) { action(); true } else disabled()
+    }
+    .pointerInput(enabled, action) {
+        if (enabled) detectTapGestures(
+            onPress = { offset ->
+                val press = PressInteraction.Press(offset)
+                interactionSource.emit(press)
+                interactionSource.emit(
+                    if (tryAwaitRelease()) PressInteraction.Release(press) else PressInteraction.Cancel(press)
+                )
+            },
+            onLongPress = { action() },
+        )
+    }

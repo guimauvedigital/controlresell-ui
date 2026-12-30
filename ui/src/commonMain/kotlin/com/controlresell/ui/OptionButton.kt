@@ -63,6 +63,12 @@ fun OptionButton(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         val loadingDescription = stringResource(Res.string.activity_indicator_loading)
+        // A state description replaces the selected state in what screen readers say: while loading, it says both.
+        val selectionDescription = when (selected) {
+            true -> stringResource(Res.string.option_button_selected)
+            false -> stringResource(Res.string.option_button_not_selected)
+            null -> null
+        }
         // Without action nor selection, the bubble is a status label: no role, and touches go to the parent.
         val action = if (selected != null) Modifier.selectable(
             selected = selected,
@@ -88,7 +94,9 @@ fun OptionButton(
                 .then(action)
                 .semantics {
                     if (nameFromLabel) contentDescription = label!!
-                    if (loading) stateDescription = loadingDescription
+                    if (loading) {
+                        stateDescription = listOfNotNull(selectionDescription, loadingDescription).joinToString(", ")
+                    }
                 },
             contentAlignment = Alignment.Center
         ) {

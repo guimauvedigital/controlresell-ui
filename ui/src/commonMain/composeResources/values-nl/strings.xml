@@ -10,6 +10,8 @@
     <string name="dropdown_menu_excluded">Uitgesloten</string>
     <string name="dropdown_menu_blocked">Niet beschikbaar</string>
     <string name="activity_indicator_loading">Laden</string>
+    <string name="option_button_selected">Geselecteerd</string>
+    <string name="option_button_not_selected">Niet geselecteerd</string>
     <plurals name="dropdown_menu_maximum_choices_number">
         <item quantity="one">Maximaal %1$d keuze</item>
         <item quantity="other">Maximaal %1$d keuzes</item>

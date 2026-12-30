@@ -1,6 +1,7 @@
 package com.controlresell.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -35,6 +36,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -244,12 +246,50 @@ class SemanticsTest {
 
     @Test
     fun cardOnlyWithLongClickIsNoButton() = runComposeUiTest {
+        var longClicks = 0
         themed {
-            Card(onLongClick = {}, modifier = Modifier.testTag("long")) { Text("Hold") }
-            Card(onClick = {}, enabled = false, modifier = Modifier.testTag("disabled")) { Text("Off") }
+            Column {
+                Card(onLongClick = { longClicks++ }, onLongClickLabel = "Rename", modifier = Modifier.testTag("long")) { Text("Hold") }
+                Card(onLongClick = { longClicks++ }, enabled = false, modifier = Modifier.testTag("longDisabled")) { Text("Hold") }
+                Card(onClick = {}, onLongClick = {}, onLongClickLabel = "Rename", modifier = Modifier.testTag("both")) { Text("Both") }
+                Card(onClick = {}, enabled = false, modifier = Modifier.testTag("disabled")) { Text("Off") }
+            }
         }
-        onNodeWithTag("long").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
+        // Only a long click: no role and no click action that would do nothing, the long click with its label.
+        val long = onNodeWithTag("long")
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+            .assert(SemanticsMatcher("long click labelled Rename") { it.config.getOrNull(SemanticsActions.OnLongClick)?.label == "Rename" })
+        long.performTouchInput { longClick() }
+        assertEquals(1, longClicks)
+        onNodeWithTag("longDisabled")
+            .assertIsNotEnabled()
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnLongClick))
+            .performTouchInput { longClick() }
+        assertEquals(1, longClicks)
+        onNodeWithTag("both")
+            .assert(hasRole(Role.Button))
+            .assertHasClickAction()
+            .assert(SemanticsMatcher("long click labelled Rename") { it.config.getOrNull(SemanticsActions.OnLongClick)?.label == "Rename" })
         onNodeWithTag("disabled").assert(hasRole(Role.Button)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun loadingOptionButtonKeepsItsSelection() = runComposeUiTest {
+        themed {
+            Row {
+                OptionButton(text = "On", selected = true, loading = true, onClick = {}, bubbleModifier = Modifier.testTag("on"))
+                OptionButton(text = "Off", selected = false, loading = true, onClick = {}, bubbleModifier = Modifier.testTag("off"))
+                OptionButton(text = "Plain", loading = true, onClick = {}, bubbleModifier = Modifier.testTag("plain"))
+            }
+        }
+        onNodeWithTag("on").assertIsSelected()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Selected, Loading"))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ProgressBarRangeInfo))
+        onNodeWithTag("off").assertIsNotSelected()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Not selected, Loading"))
+        onNodeWithTag("plain")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Loading"))
     }
 
     @Test
