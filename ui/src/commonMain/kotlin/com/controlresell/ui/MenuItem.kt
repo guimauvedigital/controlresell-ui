@@ -79,7 +79,7 @@ fun MenuItem(
                         actionElement()
                         if (!actionIconHidden) Icon(
                             imageVector = PhosphorIcons.Regular.CaretRight,
-                            contentDescription = "Next",
+                            contentDescription = null, // decorative: the row itself is the button
                             tint = LocalColorScheme.current.onSurfaceVariant,
                             modifier = Modifier.size(24.dp)
                         )

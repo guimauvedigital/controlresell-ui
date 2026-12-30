@@ -1,5 +1,6 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -81,7 +82,7 @@ fun Badge(
             imageVector = PhosphorIcons.Regular.X,
             contentDescription = stringResource(Res.string.badge_delete_button_description),
             tint = style.textStyle.color,
-            modifier = Modifier.clickable { if (!blocked) deletable() }.size(20.dp)
+            modifier = Modifier.clickable(enabled = !blocked, role = Role.Button) { deletable() }.size(20.dp)
         )
     }
 

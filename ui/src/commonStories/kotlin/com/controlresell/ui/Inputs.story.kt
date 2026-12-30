@@ -20,16 +20,19 @@ val Input by story {
         val label by parameter<String?>(null)
         val successMsg by parameter<String?>(null)
         val errorMsg by parameter<String?>(null)
+        val fontScale by parameter(1f)
 
-        Input(
-            value = value,
-            onValueChange = { value = it },
-            placeholder = placeholder,
-            label = label,
-            successMessage = successMsg,
-            errorMessage = errorMsg,
-            modifier = Modifier.padding(16.dp)
-        )
+        FontScale(fontScale) {
+            Input(
+                value = value,
+                onValueChange = { value = it },
+                placeholder = placeholder,
+                label = label,
+                successMessage = successMsg,
+                errorMessage = errorMsg,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
     }
 }
 

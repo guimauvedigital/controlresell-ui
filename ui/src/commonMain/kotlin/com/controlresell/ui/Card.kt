@@ -1,5 +1,6 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -71,12 +72,14 @@ fun Card(
                 }
             }
             .then(
-                if (enabled && (onClick != null || onLongClick != null)) {
+                if (onClick != null || onLongClick != null) {
                     Modifier.combinedClickable(
                         interactionSource = interactionSource,
                         indication = null, // we use opacity animation instead
+                        enabled = enabled,
+                        role = if (onClick != null) Role.Button else null,
                         onClick = { onClick?.invoke() },
-                        onLongClick = { onLongClick?.invoke() }
+                        onLongClick = onLongClick,
                     )
                 } else Modifier
             )

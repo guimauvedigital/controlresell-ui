@@ -1,5 +1,6 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -46,6 +47,7 @@ fun TimelineItem(
                 if (onClick != null) Modifier.clickable(
                     interactionSource = interactionSource,
                     indication = null,
+                    role = Role.Button,
                     onClick = onClick
                 ) else Modifier
             )

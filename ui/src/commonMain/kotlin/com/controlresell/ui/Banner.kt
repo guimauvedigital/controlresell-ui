@@ -1,5 +1,8 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +22,8 @@ fun Banner(
 
     Row(
         modifier = modifier
+            // Read by screen readers when it appears or changes, without interrupting what they are saying.
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .background(backgroundColor, RoundedCornerShape(Radius.lg))
             .padding(horizontal = Spacing.s16, vertical = Spacing.s12),
         verticalAlignment = Alignment.Top

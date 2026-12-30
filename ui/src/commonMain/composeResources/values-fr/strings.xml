@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back_button_description">Retour</string>
+    <string name="clear_button_description">Effacer</string>
+    <string name="badge_delete_button_description">Supprimer le badge</string>
+    <string name="dropdown_menu_select">Sélectionner</string>
+    <string name="dropdown_menu_search">Rechercher…</string>
+    <string name="dropdown_menu_no_items">Aucun élément trouvé</string>
+    <string name="dropdown_menu_popular">Populaire</string>
+    <string name="dropdown_menu_excluded">Exclu</string>
+    <string name="dropdown_menu_blocked">Indisponible</string>
+    <string name="activity_indicator_loading">Chargement</string>
+    <plurals name="dropdown_menu_maximum_choices_number">
+        <item quantity="one">Maximum %1$d choix</item>
+        <item quantity="other">Maximum %1$d choix</item>
+    </plurals>
+</resources>

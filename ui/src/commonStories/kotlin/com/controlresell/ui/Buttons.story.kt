@@ -21,29 +21,32 @@ val Button by story {
     ControlResellTheme(darkTheme = dark) {
         val text by parameter("Main Button")
         val enabled by parameter(true)
+        val fontScale by parameter(1f)
 
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())
-        ) {
-            Button(
-                text = text,
-                style = PrimaryButtonStyle,
-                enabled = enabled,
-                onClick = {},
-            )
-            Button(
-                text = text,
-                style = PrimaryTransparentButtonStyle,
-                enabled = enabled,
-                onClick = {},
-            )
-            Button(
-                text = text,
-                style = SecondaryButtonStyle,
-                enabled = enabled,
-                onClick = {},
-            )
+        FontScale(fontScale) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())
+            ) {
+                Button(
+                    text = text,
+                    style = PrimaryButtonStyle,
+                    enabled = enabled,
+                    onClick = {},
+                )
+                Button(
+                    text = text,
+                    style = PrimaryTransparentButtonStyle,
+                    enabled = enabled,
+                    onClick = {},
+                )
+                Button(
+                    text = text,
+                    style = SecondaryButtonStyle,
+                    enabled = enabled,
+                    onClick = {},
+                )
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -117,7 +118,7 @@ fun Input(
                             imageVector = PhosphorIcons.Fill.XCircle,
                             contentDescription = stringResource(Res.string.clear_button_description),
                             tint = style.textStyle.color,
-                            modifier = Modifier.clickable { onClear() }
+                            modifier = Modifier.clickable(role = Role.Button) { onClear() }
                         )
                     }
                 }

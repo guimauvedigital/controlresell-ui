@@ -1,10 +1,16 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
@@ -17,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -35,6 +42,7 @@ fun OptionButton(
     loading: Boolean = false,
     badgeCount: Int? = null,
     iconLabel: (@Composable (Modifier) -> Unit)? = null,
+    selected: Boolean? = null,
 ) {
 
     val interactionSource = remember { MutableInteractionSource() }
@@ -54,17 +62,34 @@ fun OptionButton(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val loadingDescription = stringResource(Res.string.activity_indicator_loading)
+        // Without action nor selection, the bubble is a status label: no role, and touches go to the parent.
+        val action = if (selected != null) Modifier.selectable(
+            selected = selected,
+            enabled = enabled && !loading,
+            role = Role.Button,
+            indication = null,
+            interactionSource = interactionSource,
+            onClick = { onClick?.invoke() }
+        ) else if (onClick != null) Modifier.clickable(
+            enabled = enabled && !loading,
+            role = Role.Button,
+            indication = null,
+            interactionSource = interactionSource,
+            onClick = onClick
+        ) else Modifier
+        // An icon-only bubble takes its name from the label below it, which is then not read a second time.
+        val nameFromLabel = text == null && label != null
         Box(
             modifier = bubbleModifier
                 .clip(CircleShape)
                 .background(baseColor)
                 .border(2.dp, style.borderColor, CircleShape)
-                .clickable(
-                    enabled = enabled && !loading,
-                    indication = null,
-                    interactionSource = interactionSource,
-                    onClick = { onClick?.invoke() }
-                ),
+                .then(action)
+                .semantics {
+                    if (nameFromLabel) contentDescription = label!!
+                    if (loading) stateDescription = loadingDescription
+                },
             contentAlignment = Alignment.Center
         ) {
             Row(
@@ -76,7 +101,7 @@ fun OptionButton(
                 )
             ) {
                 if (loading) {
-                    ActivityIndicator(size = style.iconSize)
+                    ActivityIndicator(size = style.iconSize, modifier = Modifier.clearAndSetSemantics {})
                 } else {
                     (icon ?: style.defaultIcon)?.let {
                         Icon(
@@ -110,7 +135,9 @@ fun OptionButton(
 
         if (label != null) Text(
             text = label,
-            modifier = Modifier.padding(top = Spacing.s6),
+            modifier = Modifier
+                .padding(top = Spacing.s6)
+                .then(if (nameFromLabel) Modifier.clearAndSetSemantics {} else Modifier),
             style = style.textStyle,
             textAlign = TextAlign.Center
         )
