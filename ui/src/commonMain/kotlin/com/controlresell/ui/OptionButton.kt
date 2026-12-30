@@ -82,7 +82,7 @@ fun OptionButton(
                         Icon(
                             it,
                             contentDescription = null,
-                            tint = style.textColor,
+                            tint = baseTextColor,
                             modifier = Modifier.height(style.iconSize)
                         )
                     }

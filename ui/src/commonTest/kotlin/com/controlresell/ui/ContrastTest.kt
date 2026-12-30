@@ -49,6 +49,9 @@ class ContrastTest {
             text("selected option, transparent button", c.primaryContent, c.primaryContainer.compositeOver(c.background)),
             text("disabled option", c.background, c.onSurfaceVariant),
             icon("checkbox check on primary", c.onPrimary, c.primary),
+            text("item in a menu", c.onSurface, elevation.level3.surface),
+            text("blocked item in a menu", c.onSurfaceVariant, elevation.level3.surface),
+            text("excluded item in a menu", c.error, elevation.level3.surface),
             text("popular chip in a menu", c.success, c.success.container().compositeOver(elevation.level3.surface)),
             // White on the purple accent is 4.32:1: the accent is for large text and icons only.
             icon("onSecondary on secondary", c.onSecondary, c.secondary),
@@ -122,6 +125,8 @@ class ContrastTest {
         "glowing done chip",
         "glowing error chip",
         "popular chip in a menu",
+        // Was 6.7:1 on the black list of 0.4.0; the list now draws the level 3 surface.
+        "excluded item in a menu",
     )
 
     @Test

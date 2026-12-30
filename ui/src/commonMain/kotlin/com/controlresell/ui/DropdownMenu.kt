@@ -2,6 +2,7 @@ package com.controlresell.ui
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -104,6 +105,11 @@ fun <T> DropdownMenu(
                     .elevated(
                         ControlResellTheme.elevation.level3.copy(surface = optionContainerBackgroundColor),
                         RoundedCornerShape(Radius.md),
+                    )
+                    // The light shadow is soft, so a white list on a white card also gets an outline.
+                    .then(
+                        if (LocalColorScheme.current.isDark) Modifier
+                        else Modifier.border(1.dp, LocalColorScheme.current.outline, RoundedCornerShape(Radius.md))
                     )
                     .padding(Spacing.s8)
                     .animateContentSize()
