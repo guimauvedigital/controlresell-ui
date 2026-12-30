@@ -63,6 +63,14 @@ class LocalizationTest {
     }
 
     @Test
+    fun polishStatesDoNotDependOnTheGenderOfTheItem() {
+        // Item names come from the screen (marka, kategoria, rozmiar…): the state reads right after any of them.
+        assertEquals("Wykluczono", read("pl") { stringResource(Res.string.dropdown_menu_excluded) })
+        assertEquals("Opcja niedostępna", read("pl") { stringResource(Res.string.dropdown_menu_blocked) })
+        assertEquals("Zaznaczono", read("pl") { stringResource(Res.string.option_button_selected) })
+    }
+
+    @Test
     fun germanSingularAndPlural() {
         fun max(count: Int) = read("de") {
             pluralStringResource(Res.plurals.dropdown_menu_maximum_choices_number, count, count)

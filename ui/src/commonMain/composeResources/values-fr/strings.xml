@@ -10,6 +10,8 @@
     <string name="dropdown_menu_excluded">Exclu</string>
     <string name="dropdown_menu_blocked">Indisponible</string>
     <string name="activity_indicator_loading">Chargement</string>
+    <string name="option_button_selected">Sélectionné</string>
+    <string name="option_button_not_selected">Non sélectionné</string>
     <plurals name="dropdown_menu_maximum_choices_number">
         <item quantity="one">Maximum %1$d choix</item>
         <item quantity="other">Maximum %1$d choix</item>
