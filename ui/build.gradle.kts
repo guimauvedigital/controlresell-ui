@@ -8,9 +8,24 @@ plugins {
     alias(libs.plugins.compose.hot.reload)
     alias(libs.plugins.storytale)
     alias(libs.plugins.maven)
+    alias(libs.plugins.pkg)
 }
 
+// Publishing (run by hand, never from CI):
+//
+// - Development, on a branch or a pull request: `./gradlew publishToMavenLocal -PpkgDev`.
+//   Consume it with `mavenLocal()`. Nothing goes to the pkg registry from a branch.
+// - Private registry pkg (https://pkg.guimauve.digital/maven2), ONLY from `main` once everything is merged:
+//   `./gradlew publishAllPublicationsToPkgRepository -PpkgDev`
+//   publishes every target as `com.controlresell:ui:<base>-dev.<yyyyMMddHHmm>` (UTC).
+//   Credentials: the pkgUsername / pkgPassword Gradle properties, else PKG_USERNAME / PKG_PASSWORD.
+// - Maven Central, about once a month: `./gradlew publishAndReleaseToMavenCentral` (without -PpkgDev, base version).
 mavenPublishing {
+    publishing {
+        repositories {
+            pkg(project)
+        }
+    }
     publishToMavenCentral()
     signAllPublications()
     pom {
