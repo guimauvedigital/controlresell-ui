@@ -53,6 +53,9 @@ val DarkElevation = ControlResellElevation(
 
 /**
  * Draws [level]: its shadow (if any) then its surface, both in [shape].
+ *
+ * Pass the container's shape: with the default [RectangleShape], a rounded container gets a square shadow and surface.
+ * Nothing is clipped, so clip the content separately if it must follow the shape.
  */
 fun Modifier.elevated(level: ElevationLevel, shape: Shape = RectangleShape): Modifier =
     this

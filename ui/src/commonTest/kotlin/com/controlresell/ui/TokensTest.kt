@@ -56,7 +56,8 @@ class TokensTest {
     }
 
     /**
-     * The springs are React Native's `Animated.spring` defaults converted with its Origami formulas:
+     * The springs are React Native's `Animated.spring` with its default tension (40) and a friction of 8 (standard)
+     * or 6 (bouncy), converted with its Origami formulas:
      * stiffness = (tension - 30) * 3.62 + 194, damping = (friction - 8) * 3 + 25, ratio = damping / (2 * sqrt(stiffness)).
      */
     @Test

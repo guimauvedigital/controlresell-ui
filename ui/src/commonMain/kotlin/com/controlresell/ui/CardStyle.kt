@@ -19,7 +19,7 @@ data class SkeletonPlaceholder(
 )
 
 val NoRadius = 0.dp
-@Deprecated("Use Radius.md", ReplaceWith("Radius.md"))
+@Deprecated("Use Radius.md", ReplaceWith("Radius.md", "com.controlresell.ui.Radius"))
 val RoundedRadius = Radius.md
 
 @Immutable
