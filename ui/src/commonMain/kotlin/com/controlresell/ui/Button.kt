@@ -1,5 +1,9 @@
 package com.controlresell.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -39,6 +43,8 @@ fun Button(
         animationSpec = tween(durationMillis = ControlResellTheme.motion.sm)
     )
 
+    val loadingDescription = stringResource(Res.string.activity_indicator_loading)
+
     val opacity by animateFloatAsState(
         targetValue = if (!enabled || loading) 0.5f else 1f,
         animationSpec = tween(durationMillis = ControlResellTheme.motion.md)
@@ -56,6 +62,7 @@ fun Button(
                 interactionSource = interactionSource,
                 indication = null, // we use opacity animation instead
             )
+            .semantics { if (loading) stateDescription = loadingDescription }
             .padding(horizontal = Spacing.s24, vertical = Spacing.s12),
         contentAlignment = Alignment.Center
     ) {
@@ -65,7 +72,8 @@ fun Button(
             style = LocalTypography.current.p
         )
 
-        if (loading) ActivityIndicator(size = 20.dp)
+        // The button keeps its text as name and says that it loads: the spinner adds nothing to it.
+        if (loading) ActivityIndicator(size = 20.dp, modifier = Modifier.clearAndSetSemantics {})
     }
 
 }

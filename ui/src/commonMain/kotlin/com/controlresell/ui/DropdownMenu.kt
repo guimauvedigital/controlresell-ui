@@ -1,9 +1,12 @@
 package com.controlresell.ui
 
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -159,11 +162,20 @@ fun <T> DropdownMenu(
                             else -> LocalColorScheme.current.onSurface
                         }
 
+                        val excludedDescription = stringResource(Res.string.dropdown_menu_excluded)
+                        val blockedDescription = stringResource(Res.string.dropdown_menu_blocked)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = Spacing.s4)
-                                .clickable {
+                                // A checkbox per option: checked when selected, and the states that only a colour shows.
+                                .semantics {
+                                    when {
+                                        isBlocked -> stateDescription = blockedDescription
+                                        isExcluded -> stateDescription = excludedDescription
+                                    }
+                                }
+                                .toggleable(value = isSelected, role = Role.Checkbox) {
                                     when {
                                         isBlocked -> onBlockedItemPressed?.invoke(item)
                                         isSelected -> {

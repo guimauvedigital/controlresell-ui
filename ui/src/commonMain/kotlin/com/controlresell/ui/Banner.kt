@@ -22,7 +22,7 @@ fun Banner(
 
     Row(
         modifier = modifier
-            // Announced when it appears or changes, like accessibilityRole="alert" on the mobile app.
+            // Read by screen readers when it appears or changes, without interrupting what they are saying.
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .background(backgroundColor, RoundedCornerShape(Radius.lg))
             .padding(horizontal = Spacing.s16, vertical = Spacing.s12),

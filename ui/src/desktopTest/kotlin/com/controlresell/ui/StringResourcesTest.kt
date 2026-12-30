@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** ENG-084: every language has every text of values/, written the Compose resources way. */
+/** Every language has every text of values/, complete and written the way Compose resources read it. */
 class StringResourcesTest {
 
     private val resources = File("src/commonMain/composeResources")

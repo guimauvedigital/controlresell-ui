@@ -14,7 +14,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -22,6 +24,10 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -89,10 +95,23 @@ class SemanticsTest {
             .assert(hasRole(Role.Button))
             .assertHasClickAction()
             .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Disabled))
+            .assert(SemanticsMatcher("click has no label") { it.config.getOrNull(SemanticsActions.OnClick)?.label == null })
             .performClick()
         assertEquals(1, clicks)
         // The text is the name of the button, not a second label of its action.
         onNodeWithText("Save").assertIsDisplayed()
+    }
+
+    @Test
+    fun loadingButtonKeepsItsNameAndSaysItLoads() = runComposeUiTest {
+        themed { Button(text = "Save", loading = true, modifier = Modifier.testTag("button"), onClick = {}) }
+        onNodeWithTag("button")
+            .assert(hasRole(Role.Button))
+            .assertTextEquals("Save")
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ProgressBarRangeInfo))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Loading"))
+            .assertIsNotEnabled()
     }
 
     @Test
@@ -147,12 +166,21 @@ class SemanticsTest {
                     bubbleModifier = Modifier.testTag("selected"),
                 )
                 OptionButton(text = "Plain", onClick = {}, bubbleModifier = Modifier.testTag("plain"))
+                OptionButton(icon = PhosphorIcons.Bold.House, label = "Home", onClick = {}, bubbleModifier = Modifier.testTag("icon"))
+                OptionButton(text = "Status", bubbleModifier = Modifier.testTag("status"))
             }
         }
         val selected = onNodeWithTag("selected").assert(hasRole(Role.Button)).assertIsSelected()
         onNodeWithTag("plain")
             .assert(hasRole(Role.Button))
             .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
+        // Icon only: the label below names the bubble, and is not read a second time.
+        onNodeWithTag("icon").assert(hasRole(Role.Button)).assertContentDescriptionEquals("Home")
+        onAllNodes(hasText("Home")).assertCountEquals(0)
+        // Without action nor selection, a status label is no button.
+        onNodeWithTag("status")
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
         // Icon only, 40 dp: a tap 1.5 dp above the bubble still reaches it.
         selected.performTouchInput { click(Offset(width / 2f, -1.5.dp.toPx())) }
         assertEquals(1, clicks)
@@ -187,10 +215,56 @@ class SemanticsTest {
     }
 
     @Test
+    fun dropdownOptionsAreCheckboxesWithTheirState() = runComposeUiTest {
+        themed {
+            DropdownMenu(
+                expanded = true,
+                onExpandedChange = {},
+                options = listOf("Shirt", "Shoes", "Coat", "Bag"),
+                selectionState = SelectionState(selected = listOf("Shirt"), excluded = listOf("Shoes")),
+                onSelectionChange = {},
+                itemLabel = { it },
+                itemIsBlocked = { it == "Bag" },
+            )
+        }
+        onNodeWithText("Shirt").assert(hasRole(Role.Checkbox)).assertIsOn()
+        onNodeWithText("Shoes").assert(hasRole(Role.Checkbox)).assertIsOff()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Excluded"))
+        onNodeWithText("Coat").assert(hasRole(Role.Checkbox)).assertIsOff()
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
+        onNodeWithText("Bag").assert(hasRole(Role.Checkbox))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Unavailable"))
+    }
+
+    @Test
+    fun timelineItemWithActionIsAButton() = runComposeUiTest {
+        themed { TimelineItem(title = "Shipped", onClick = {}, modifier = Modifier.testTag("step")) }
+        onNodeWithTag("step").assert(hasRole(Role.Button)).assertHasClickAction()
+    }
+
+    @Test
+    fun cardOnlyWithLongClickIsNoButton() = runComposeUiTest {
+        themed {
+            Card(onLongClick = {}, modifier = Modifier.testTag("long")) { Text("Hold") }
+            Card(onClick = {}, enabled = false, modifier = Modifier.testTag("disabled")) { Text("Off") }
+        }
+        onNodeWithTag("long").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
+        onNodeWithTag("disabled").assert(hasRole(Role.Button)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun blockedBadgeCannotBeDeleted() = runComposeUiTest {
+        var deletes = 0
+        themed { Badge(color = DarkColorScheme.primary, text = "Nike", deletable = { deletes++ }, blocked = true) }
+        onNodeWithContentDescription("Delete badge").assertIsNotEnabled().performClick()
+        assertEquals(0, deletes)
+    }
+
+    @Test
     fun badgeDeleteIsAButtonWithA44DpZone() = runComposeUiTest {
         var deletes = 0
         themed { Badge(color = DarkColorScheme.primary, text = "Nike", deletable = { deletes++ }) }
-        val delete = onNodeWithContentDescription("Delete badge").assert(hasRole(Role.Button))
+        val delete = onNodeWithContentDescription("Delete badge").assert(hasRole(Role.Button)).assertIsEnabled()
         // 20 dp icon: a tap 11.5 dp to its right, in the padding of the badge, still deletes.
         delete.performTouchInput { click(Offset(width + 11.5.dp.toPx(), height / 2f)) }
         assertEquals(1, deletes)

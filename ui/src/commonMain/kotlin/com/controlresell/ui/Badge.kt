@@ -82,7 +82,7 @@ fun Badge(
             imageVector = PhosphorIcons.Regular.X,
             contentDescription = stringResource(Res.string.badge_delete_button_description),
             tint = style.textStyle.color,
-            modifier = Modifier.clickable(role = Role.Button) { if (!blocked) deletable() }.size(20.dp)
+            modifier = Modifier.clickable(enabled = !blocked, role = Role.Button) { deletable() }.size(20.dp)
         )
     }
 

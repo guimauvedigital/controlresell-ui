@@ -7,6 +7,8 @@
     <string name="dropdown_menu_search">Pesquisar…</string>
     <string name="dropdown_menu_no_items">Nenhum elemento encontrado</string>
     <string name="dropdown_menu_popular">Popular</string>
+    <string name="dropdown_menu_excluded">Excluído</string>
+    <string name="dropdown_menu_blocked">Indisponível</string>
     <string name="activity_indicator_loading">A carregar</string>
     <plurals name="dropdown_menu_maximum_choices_number">
         <item quantity="one">Máximo %1$d escolha</item>

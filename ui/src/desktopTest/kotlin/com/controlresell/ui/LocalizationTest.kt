@@ -67,8 +67,8 @@ class LocalizationTest {
         fun max(count: Int) = read("de") {
             pluralStringResource(Res.plurals.dropdown_menu_maximum_choices_number, count, count)
         }
-        assertEquals("Maximal 1 Auswahl", max(1))
-        assertEquals("Maximal 2 Auswahlen", max(2))
+        assertEquals("Maximal 1 Option", max(1))
+        assertEquals("Maximal 2 Optionen", max(2))
     }
 
     @Test

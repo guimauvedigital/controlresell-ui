@@ -72,13 +72,14 @@ fun Card(
                 }
             }
             .then(
-                if (enabled && (onClick != null || onLongClick != null)) {
+                if (onClick != null || onLongClick != null) {
                     Modifier.combinedClickable(
                         interactionSource = interactionSource,
                         indication = null, // we use opacity animation instead
-                        role = Role.Button,
+                        enabled = enabled,
+                        role = if (onClick != null) Role.Button else null,
                         onClick = { onClick?.invoke() },
-                        onLongClick = { onLongClick?.invoke() }
+                        onLongClick = onLongClick,
                     )
                 } else Modifier
             )
