@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -62,11 +63,21 @@ data class WindowSize(val width: Dp, val height: Dp) {
 }
 
 /**
- * The current [WindowSize], provided by [ControlResellTheme]. Outside the theme it is 0 × 0 dp, so Compact.
+ * The current [WindowSize], provided by [ControlResellTheme].
  *
- * Override it with `CompositionLocalProvider(LocalWindowSize provides WindowSize(…))`, in tests and stories.
+ * Outside the theme it is 0 × 0 dp, so Compact: a screen drawn without the theme gets the phone layout. A host that
+ * measures its Compose view at 0 × 0 before its first layout (an embedded view) gets Compact for that first frame.
+ *
+ * Override it inside the theme, with `CompositionLocalProvider(LocalWindowSize provides WindowSize(…))`, in tests
+ * and stories: the outermost theme replaces a value provided outside it.
  */
 val LocalWindowSize = compositionLocalOf { WindowSize(0.dp, 0.dp) }
+
+/**
+ * True below the outermost [ControlResellTheme], which measured the size: a nested theme neither measures it again nor
+ * replaces an override.
+ */
+internal val LocalWindowSizeMeasured = staticCompositionLocalOf { false }
 
 /**
  * Picks a value for the current width class: a padding, a number of columns, a screen variant...
@@ -77,6 +88,13 @@ val LocalWindowSize = compositionLocalOf { WindowSize(0.dp, 0.dp) }
 @ReadOnlyComposable
 fun <T> windowSizeValue(compact: T, medium: T = compact, expanded: T = medium): T =
     LocalWindowSize.current.widthClass.select(compact, medium, expanded)
+
+/**
+ * The size the theme provides: the space it measured, or, in an unbounded direction (a scrolling parent, where the
+ * maximum is infinite), the size known from outside, so that a phone never reads as Expanded.
+ */
+internal fun measuredWindowSize(width: Dp?, height: Dp?, outside: WindowSize) =
+    WindowSize(width ?: outside.width, height ?: outside.height)
 
 internal fun <T> WindowWidthClass.select(compact: T, medium: T, expanded: T): T = when (this) {
     WindowWidthClass.Compact -> compact

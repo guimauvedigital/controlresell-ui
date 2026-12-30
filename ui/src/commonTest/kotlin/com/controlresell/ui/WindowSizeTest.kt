@@ -17,7 +17,6 @@ class WindowSizeTest {
         assertEquals(WindowWidthClass.Medium, width(600.dp))
         assertEquals(WindowWidthClass.Medium, width(839.9.dp))
         assertEquals(WindowWidthClass.Expanded, width(840.dp))
-        assertEquals(WindowWidthClass.Expanded, width(Dp.Infinity))
     }
 
     @Test
@@ -27,7 +26,6 @@ class WindowSizeTest {
         assertEquals(WindowHeightClass.Medium, height(480.dp))
         assertEquals(WindowHeightClass.Medium, height(899.9.dp))
         assertEquals(WindowHeightClass.Expanded, height(900.dp))
-        assertEquals(WindowHeightClass.Expanded, height(Dp.Infinity))
     }
 
     @Test
@@ -38,6 +36,19 @@ class WindowSizeTest {
         assertEquals(WindowWidthClass.Expanded, WindowSize(1180.dp, 820.dp).widthClass)
         // A phone in landscape has a compact height.
         assertEquals(WindowHeightClass.Compact, WindowSize(852.dp, 393.dp).heightClass)
+    }
+
+    @Test
+    fun anUnboundedDirectionKeepsTheSizeFromOutside() {
+        val outside = WindowSize(393.dp, 852.dp)
+        // Bounded: the measured space.
+        assertEquals(WindowSize(700.dp, 500.dp), measuredWindowSize(700.dp, 500.dp, outside))
+        // A theme in a vertical scroll: its height is unbounded, the width is measured.
+        assertEquals(WindowSize(393.dp, 852.dp), measuredWindowSize(393.dp, null, outside))
+        // In a horizontal list on a phone, the width stays the phone's, never Expanded.
+        assertEquals(WindowWidthClass.Compact, measuredWindowSize(null, 852.dp, outside).widthClass)
+        // Unbounded with no size known from outside: 0 dp, so Compact.
+        assertEquals(WindowWidthClass.Compact, measuredWindowSize(null, null, WindowSize(0.dp, 0.dp)).widthClass)
     }
 
     @Test
