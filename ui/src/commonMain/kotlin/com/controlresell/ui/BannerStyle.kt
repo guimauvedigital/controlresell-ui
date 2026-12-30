@@ -32,6 +32,10 @@ val ErrorBannerStyle
         icon = PhosphorIcons.Regular.Warning,
     )
 
+/**
+ * Success banners use the brand green ([ControlResellColorScheme.primaryContent]), as in 0.4.0, rather than the
+ * [ControlResellColorScheme.success] green of status chips.
+ */
 val SuccessBannerStyle
     @Composable get() = BannerStyle(
         color = LocalColorScheme.current.primaryContent,

@@ -47,6 +47,8 @@ class ContrastTest {
             text("error on surface", c.error, c.surface),
             text("secondary button", c.background, c.onBackground),
             text("selected option, transparent button", c.primaryContent, c.primaryContainer.compositeOver(c.background)),
+            text("disabled option", c.background, c.onSurfaceVariant),
+            icon("checkbox check on primary", c.onPrimary, c.primary),
             text("popular chip in a menu", c.success, c.success.container().compositeOver(elevation.level3.surface)),
             // White on the purple accent is 4.32:1: the accent is for large text and icons only.
             icon("onSecondary on secondary", c.onSecondary, c.secondary),

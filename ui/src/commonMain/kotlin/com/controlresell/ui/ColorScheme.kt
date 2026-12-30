@@ -4,7 +4,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * The color roles. Components read roles only, never a raw color, so that they follow the light and dark themes.
+ * The color roles. Components read roles, so that they follow the light and dark themes. The exceptions are the
+ * dark tints of the status chips, kept from 0.4.0, and white on saturated fills (glowing chips, counter badge,
+ * switch knob).
  *
  * A text or icon color is named after the background it sits on: [onPrimary] on [primary], [onSurfaceVariant] on
  * [surface]... [primaryContent] is the brand green as a text or icon color on [background] or [surface]: it is the

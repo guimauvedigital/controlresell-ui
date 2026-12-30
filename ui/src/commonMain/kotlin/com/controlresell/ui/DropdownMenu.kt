@@ -101,7 +101,10 @@ fun <T> DropdownMenu(
             Column(
                 modifier = Modifier
                     .width(optionContainerWidth?.dp ?: 300.dp)
-                    .background(optionContainerBackgroundColor, RoundedCornerShape(Radius.md))
+                    .elevated(
+                        ControlResellTheme.elevation.level3.copy(surface = optionContainerBackgroundColor),
+                        RoundedCornerShape(Radius.md),
+                    )
                     .padding(Spacing.s8)
                     .animateContentSize()
             ) {

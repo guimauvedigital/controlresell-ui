@@ -79,7 +79,7 @@ fun Checkbox(
                 if (shape == CheckboxShape.Square) Icon(
                     imageVector = PhosphorIcons.Bold.Check,
                     contentDescription = stringResource(Res.string.checkbox_checked),
-                    tint = LocalColorScheme.current.background,
+                    tint = LocalColorScheme.current.onPrimary,
                     modifier = Modifier.size(15.dp)
                 )
             }

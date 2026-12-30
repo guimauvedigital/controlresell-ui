@@ -47,7 +47,8 @@ fun OptionButton(
     )
 
     val baseColor = if (enabled) style.backgroundColor else LocalColorScheme.current.onSurfaceVariant
-    val baseTextColor = if (enabled) style.textColor else LocalColorScheme.current.onBackgroundVariant
+    // Disabled: the screen color on the secondary grey, so that the text stays readable in both themes.
+    val baseTextColor = if (enabled) style.textColor else LocalColorScheme.current.background
 
     Column(
         modifier = modifier,
