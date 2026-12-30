@@ -8,6 +8,8 @@ implementation("com.controlresell:ui:0.4.0") // then wrap your app in ControlRes
 
 From 0.5.0, `ControlResellTheme` follows the system's light or dark mode; pass `darkTheme = true` (or `false`) to force one. Components read color roles through `ControlResellTheme.colors`.
 
+To adapt a screen to its width, read `ControlResellTheme.windowSize` (its `widthClass`: `Compact` below 600 dp, `Medium` below 840 dp, `Expanded` above) or pick a value with `windowSizeValue(compact = …, expanded = …)`.
+
 ```
 ./gradlew build             # build and test every target
 ./gradlew desktopStoriesRun # the stories (also jsBrowserStoriesDevelopmentRun, wasmJsBrowserStoriesDevelopmentRun)

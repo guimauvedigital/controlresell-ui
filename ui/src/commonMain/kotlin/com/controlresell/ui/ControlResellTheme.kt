@@ -2,7 +2,7 @@ package com.controlresell.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,6 +48,9 @@ object ControlResellTheme {
     val motion: ControlResellMotion
         @Composable @ReadOnlyComposable get() = LocalMotion.current
 
+    val windowSize: WindowSize
+        @Composable @ReadOnlyComposable get() = LocalWindowSize.current
+
 }
 
 /**
@@ -55,6 +58,8 @@ object ControlResellTheme {
  *
  * The theme follows the system by default. Pass [darkTheme] to force a mode, for example
  * `ControlResellTheme(darkTheme = true) { … }` for a host that is dark only.
+ *
+ * It fills the space it is given and measures it, to provide [LocalWindowSize].
  */
 @Composable
 fun ControlResellTheme(
@@ -84,8 +89,10 @@ fun ControlResellTheme(
                 LocalNavigationHeaderStyle provides DefaultNavigationHeaderStyle,
                 LocalTimelineItemStyle provides DefaultTimelineItemStyle,
             ) {
-                Box(Modifier.fillMaxSize().background(colors.background)) {
-                    content()
+                BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
+                    CompositionLocalProvider(LocalWindowSize provides WindowSize(maxWidth, maxHeight)) {
+                        content()
+                    }
                 }
             }
         }
