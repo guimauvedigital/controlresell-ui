@@ -64,6 +64,14 @@ val Inter
         ),
     )
 
+/**
+ * The type scale, from `h1` (44 sp) to `labelVerySmall` (10 sp).
+ *
+ * No style sets a line height: each line takes its font's own (ascender plus descender), rounded to the device pixel.
+ * A fixed line height would move text by a pixel on some densities.
+ *
+ * `h4` (22 sp) comes last so that existing positional calls keep compiling.
+ */
 @Immutable
 data class ControlResellTypography(
     val h1: TextStyle = TextStyle.Default,
@@ -77,7 +85,15 @@ data class ControlResellTypography(
     val label: TextStyle = TextStyle.Default,
     val labelSmall: TextStyle = TextStyle.Default,
     val labelVerySmall: TextStyle = TextStyle.Default,
+    val h4: TextStyle = TextStyle.Default,
 )
+
+/**
+ * Tabular figures: every digit takes the same width, so prices and counters do not move when they change.
+ *
+ * Inter supports it. Clash Display (used by `h1`) has no tabular figures, so the setting has no effect there.
+ */
+fun TextStyle.tabularNumbers(): TextStyle = copy(fontFeatureSettings = "tnum")
 
 val Typography: ControlResellTypography
     @Composable get() = ControlResellTypography(
@@ -97,6 +113,12 @@ val Typography: ControlResellTypography
             fontFamily = Inter,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
+            color = LocalColorScheme.current.onBackground,
+        ),
+        h4 = TextStyle(
+            fontFamily = Inter,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
             color = LocalColorScheme.current.onBackground,
         ),
         h5 = TextStyle(

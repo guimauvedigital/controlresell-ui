@@ -41,7 +41,7 @@ fun RowScope.NavigationBarItem(
 
     val alpha by animateFloatAsState(
         targetValue = if (pressed) 0.75f else 1f,
-        animationSpec = tween(durationMillis = if (pressed) 100 else 150)
+        animationSpec = tween(durationMillis = if (pressed) ControlResellTheme.motion.xs else ControlResellTheme.motion.sm)
     )
 
     Column(
@@ -52,7 +52,7 @@ fun RowScope.NavigationBarItem(
                 indication = null,
                 interactionSource = interactionSource
             )
-            .padding(vertical = 12.dp),
+            .padding(vertical = Spacing.s12),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {

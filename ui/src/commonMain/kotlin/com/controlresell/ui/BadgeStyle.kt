@@ -7,7 +7,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 
 @Immutable
 data class BadgeStyle(
@@ -27,5 +26,5 @@ val DefaultBadgeStyle
 
 val RoundedBadgeStyle
     @Composable get() = DefaultBadgeStyle.copy(
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(Radius.md),
     )

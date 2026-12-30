@@ -19,8 +19,8 @@ data class OptionButtonStyle(
     val borderColor: Color = Color.Unspecified,
     val textStyle: TextStyle = TextStyle.Default,
     val iconSize: Dp = 20.dp,
-    val horizontalPadding: Dp = 10.dp,
-    val verticalPadding: Dp = 10.dp,
+    val horizontalPadding: Dp = Spacing.s10,
+    val verticalPadding: Dp = Spacing.s10,
     val defaultIcon: ImageVector? = null,
 )
 
@@ -31,8 +31,8 @@ val DefaultOptionButtonStyle
         borderColor = Color.Transparent,
         textStyle = LocalTypography.current.p.copy(fontWeight = FontWeight.Bold),
         iconSize = 20.dp,
-        horizontalPadding = 10.dp,
-        verticalPadding = 10.dp,
+        horizontalPadding = Spacing.s10,
+        verticalPadding = Spacing.s10,
     )
 
 val SelectedOptionButtonStyle
@@ -43,8 +43,8 @@ val SelectedOptionButtonStyle
         textStyle = LocalTypography.current.p.copy(fontWeight = FontWeight.Bold),
         defaultIcon = PhosphorIcons.Bold.Check,
         iconSize = 20.dp,
-        horizontalPadding = 10.dp,
-        verticalPadding = 10.dp,
+        horizontalPadding = Spacing.s10,
+        verticalPadding = Spacing.s10,
     )
 
 val StatusOptionButtonStyle
@@ -54,8 +54,8 @@ val StatusOptionButtonStyle
         borderColor = Color.Transparent,
         textStyle = LocalTypography.current.p.copy(fontWeight = FontWeight.SemiBold),
         iconSize = 16.dp,
-        horizontalPadding = 10.dp,
-        verticalPadding = 2.dp,
+        horizontalPadding = Spacing.s10,
+        verticalPadding = Spacing.s2,
     )
 
 val DraftStatusOptionButtonStyle

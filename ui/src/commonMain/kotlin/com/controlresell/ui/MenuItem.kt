@@ -47,14 +47,14 @@ fun MenuItem(
                             Text(
                                 text = label,
                                 style = style.labelStyle,
-                                modifier = if (startElement != null) Modifier.padding(start = 16.dp) else Modifier
+                                modifier = if (startElement != null) Modifier.padding(start = Spacing.s16) else Modifier
                             )
                         }
                         label2?.let {
                             Text(
                                 text = label2,
                                 style = style.label2Style,
-                                modifier = if (startElement != null) Modifier.padding(start = 16.dp) else Modifier
+                                modifier = if (startElement != null) Modifier.padding(start = Spacing.s16) else Modifier
                             )
                         }
                     }
@@ -62,7 +62,7 @@ fun MenuItem(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s8)
                 ) {
                     val actionElement: @Composable () -> Unit = {
                         actionLabel?.let {
@@ -88,7 +88,7 @@ fun MenuItem(
             }
 
             children?.let {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(Spacing.s8))
                 it()
             }
         }

@@ -19,7 +19,8 @@ data class SkeletonPlaceholder(
 )
 
 val NoRadius = 0.dp
-val RoundedRadius = 8.dp
+@Deprecated("Use Radius.md", ReplaceWith("Radius.md", "com.controlresell.ui.Radius"))
+val RoundedRadius = Radius.md
 
 @Immutable
 data class RoundedCorners(
@@ -30,11 +31,11 @@ data class RoundedCorners(
 )
 
 val NoRoundedCorners = RoundedCorners()
-val FullRoundedCorners = RoundedCorners(RoundedRadius, RoundedRadius, RoundedRadius, RoundedRadius)
-val TopRoundedCorners = RoundedCorners(RoundedRadius, RoundedRadius, NoRadius, NoRadius)
-val BottomRoundedCorners = RoundedCorners(NoRadius, NoRadius, RoundedRadius, RoundedRadius)
-val StartRoundedCorners = RoundedCorners(RoundedRadius, NoRadius, RoundedRadius, NoRadius)
-val EndRoundedCorners = RoundedCorners(NoRadius, RoundedRadius, NoRadius, RoundedRadius)
+val FullRoundedCorners = RoundedCorners(Radius.md, Radius.md, Radius.md, Radius.md)
+val TopRoundedCorners = RoundedCorners(Radius.md, Radius.md, NoRadius, NoRadius)
+val BottomRoundedCorners = RoundedCorners(NoRadius, NoRadius, Radius.md, Radius.md)
+val StartRoundedCorners = RoundedCorners(Radius.md, NoRadius, Radius.md, NoRadius)
+val EndRoundedCorners = RoundedCorners(NoRadius, Radius.md, NoRadius, Radius.md)
 
 @Immutable
 data class BorderVisibility(
@@ -108,7 +109,7 @@ val DefaultCardStyle
         borderWidth = 0.dp,
         roundedCorners = FullRoundedCorners,
         borderVisibility = NoBorders,
-        paddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        paddingValues = PaddingValues(horizontal = Spacing.s16, vertical = Spacing.s8),
     )
 
 val BorderedCardStyle
@@ -118,5 +119,5 @@ val BorderedCardStyle
         borderWidth = 2.dp,
         roundedCorners = NoRoundedCorners,
         borderVisibility = FullBorders,
-        paddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        paddingValues = PaddingValues(horizontal = Spacing.s16, vertical = Spacing.s8),
     )

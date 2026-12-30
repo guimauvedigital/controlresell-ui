@@ -25,7 +25,7 @@ fun BackButton(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .clickable { onBack() }
-            .padding(vertical = 8.dp),
+            .padding(vertical = Spacing.s8),
     ) {
         Icon(
             imageVector = PhosphorIcons.Bold.ArrowLeft,
@@ -39,7 +39,7 @@ fun BackButton(
             style = LocalTypography.current.p.copy(
                 fontWeight = FontWeight.Medium,
             ),
-            modifier = Modifier.padding(start = 8.dp)
+            modifier = Modifier.padding(start = Spacing.s8)
         )
     }
 

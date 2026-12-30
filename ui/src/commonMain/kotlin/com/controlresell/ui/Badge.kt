@@ -31,10 +31,10 @@ fun Badge(
     Row(
         modifier = modifier
             .background(style.backgroundColor, style.shape)
-            .padding(horizontal = 12.dp, vertical = if (desc != null) 6.dp else 4.dp)
+            .padding(horizontal = Spacing.s12, vertical = if (desc != null) Spacing.s6 else Spacing.s4)
             .heightIn(min = if (desc != null) 44.dp else 32.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s8)
     ) {
         // Leading dot (equivalent to SquareDot)
         Canvas(modifier = Modifier.size(12.dp)) {
@@ -47,7 +47,7 @@ fun Badge(
                 modifier = Modifier
                     .height(24.dp)
                     .width(60.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(Radius.sm))
                     .background(style.backgroundColor.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center
             ) {

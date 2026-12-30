@@ -6,7 +6,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 
 @Composable
 fun Banner(
@@ -20,8 +19,8 @@ fun Banner(
 
     Row(
         modifier = modifier
-            .background(backgroundColor, RoundedCornerShape(12.dp))
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .background(backgroundColor, RoundedCornerShape(Radius.lg))
+            .padding(horizontal = Spacing.s16, vertical = Spacing.s12),
         verticalAlignment = Alignment.Top
     ) {
         style.icon?.let {
@@ -33,7 +32,7 @@ fun Banner(
             )
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(Spacing.s12))
 
         Column(modifier = Modifier.weight(1f)) {
             if (title != null) {
@@ -41,7 +40,7 @@ fun Banner(
                     text = title,
                     style = LocalTypography.current.h6Semibold
                 )
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(Spacing.s4))
             }
             Text(
                 text = description,
