@@ -42,6 +42,9 @@ enum class WindowHeightClass {
  *
  * [ControlResellTheme] measures it at its root, so it is the size of the Compose view itself, also when the view is
  * embedded in a host (React Native, a web page), not the size of the host's window.
+ *
+ * Its shape is closed: it keeps these two fields, and anything new comes as a property, so that its constructor,
+ * `copy()` and destructuring stay compatible.
  */
 @Immutable
 data class WindowSize(val width: Dp, val height: Dp) {
@@ -53,6 +56,9 @@ data class WindowSize(val width: Dp, val height: Dp) {
             else -> WindowWidthClass.Expanded
         }
 
+    /**
+     * Follows the view live: on a phone whose window shrinks for the keyboard, it can turn Compact while the user types.
+     */
     val heightClass: WindowHeightClass
         get() = when {
             height < 480.dp -> WindowHeightClass.Compact
