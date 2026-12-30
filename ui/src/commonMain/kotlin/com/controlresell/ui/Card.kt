@@ -1,5 +1,13 @@
 package com.controlresell.ui
 
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.ui.input.pointer.pointerInput
@@ -128,26 +136,50 @@ fun Card(
 
 /**
  * A long click without a click: unlike `combinedClickable`, it exposes no click action that would do nothing, so a
- * screen reader offers the long click only.
+ * screen reader offers the long click only. It keeps what `combinedClickable` gives a long click: one node for the
+ * content, focus, the press feedback, the haptic feedback, and Enter on a keyboard.
  */
+@Composable
 private fun Modifier.longClickOnly(
     enabled: Boolean,
     label: String?,
     interactionSource: MutableInteractionSource,
-    action: () -> Unit,
-): Modifier = this
-    .semantics {
-        if (enabled) onLongClick(label = label) { action(); true } else disabled()
-    }
-    .pointerInput(enabled, action) {
-        if (enabled) detectTapGestures(
-            onPress = { offset ->
-                val press = PressInteraction.Press(offset)
-                interactionSource.emit(press)
-                interactionSource.emit(
-                    if (tryAwaitRelease()) PressInteraction.Release(press) else PressInteraction.Cancel(press)
-                )
-            },
-            onLongPress = { action() },
-        )
-    }
+    onLongClickAction: () -> Unit,
+): Modifier {
+    val action by rememberUpdatedState(onLongClickAction)
+    val haptics = LocalHapticFeedback.current
+    return this
+        .semantics(mergeDescendants = true) {
+            if (enabled) onLongClick(label = label) { action(); true } else disabled()
+        }
+        .focusable(enabled, interactionSource)
+        .onKeyEvent { event ->
+            if (enabled && event.type == KeyEventType.KeyUp && event.key in ActivationKeys) {
+                action()
+                true
+            } else false
+        }
+        .pointerInput(enabled) {
+            if (enabled) detectTapGestures(
+                onPress = { offset ->
+                    val press = PressInteraction.Press(offset)
+                    interactionSource.emit(press)
+                    var released = false
+                    try {
+                        released = tryAwaitRelease()
+                    } finally {
+                        // Also when the gesture restarts or leaves mid-press: the card never stays pressed.
+                        interactionSource.tryEmit(
+                            if (released) PressInteraction.Release(press) else PressInteraction.Cancel(press)
+                        )
+                    }
+                },
+                onLongPress = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    action()
+                },
+            )
+        }
+}
+
+private val ActivationKeys = setOf(Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.Spacebar)

@@ -66,7 +66,7 @@ class LocalizationTest {
     fun polishStatesDoNotDependOnTheGenderOfTheItem() {
         // Item names come from the screen (marka, kategoria, rozmiar…): the state reads right after any of them.
         assertEquals("Wykluczono", read("pl") { stringResource(Res.string.dropdown_menu_excluded) })
-        assertEquals("Brak dostępu", read("pl") { stringResource(Res.string.dropdown_menu_blocked) })
+        assertEquals("Opcja niedostępna", read("pl") { stringResource(Res.string.dropdown_menu_blocked) })
         assertEquals("Zaznaczono", read("pl") { stringResource(Res.string.option_button_selected) })
     }
 

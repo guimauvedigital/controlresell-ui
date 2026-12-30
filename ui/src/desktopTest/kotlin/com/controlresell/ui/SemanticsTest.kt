@@ -37,6 +37,10 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -257,16 +261,24 @@ class SemanticsTest {
         }
         // Only a long click: no role and no click action that would do nothing, the long click with its label.
         val long = onNodeWithTag("long")
+            .assertTextEquals("Hold")
             .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
             .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
             .assert(SemanticsMatcher("long click labelled Rename") { it.config.getOrNull(SemanticsActions.OnLongClick)?.label == "Rename" })
         long.performTouchInput { longClick() }
         assertEquals(1, longClicks)
+        // A touch shorter than a long press does nothing, and the card is not left pressed.
+        long.performTouchInput { click() }
+        assertEquals(1, longClicks)
+        // On a keyboard, Enter on the focused card runs its only action.
+        long.requestFocus().performKeyInput { pressKey(Key.Enter) }
+        assertEquals(2, longClicks)
         onNodeWithTag("longDisabled")
+            .assertTextEquals("Hold")
             .assertIsNotEnabled()
             .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnLongClick))
             .performTouchInput { longClick() }
-        assertEquals(1, longClicks)
+        assertEquals(2, longClicks)
         onNodeWithTag("both")
             .assert(hasRole(Role.Button))
             .assertHasClickAction()
