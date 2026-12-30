@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.dp
 
 @Composable
 fun Card(
@@ -42,7 +41,7 @@ fun Card(
     // Press animation: fade opacity when pressed
     val alpha by animateFloatAsState(
         targetValue = if (pressed) 0.75f else 1f,
-        animationSpec = tween(durationMillis = if (pressed) 100 else 150)
+        animationSpec = tween(durationMillis = if (pressed) ControlResellTheme.motion.xs else ControlResellTheme.motion.sm)
     )
 
     Box(
@@ -100,7 +99,7 @@ fun Card(
                                 .height(skeleton.height ?: layoutSize.height.toDp())
                         }
                     )
-                    .background(Color.Gray.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
+                    .background(Color.Gray.copy(alpha = 0.3f), RoundedCornerShape(Radius.xs))
             )
         }
 

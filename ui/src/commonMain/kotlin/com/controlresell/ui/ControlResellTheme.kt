@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -13,6 +14,8 @@ import androidx.compose.ui.text.TextStyle
 
 val LocalColorScheme = compositionLocalOf { ControlResellColorScheme() }
 val LocalTypography = compositionLocalOf { ControlResellTypography() }
+val LocalElevation = staticCompositionLocalOf { DarkElevation }
+val LocalMotion = staticCompositionLocalOf { ControlResellMotion() }
 val LocalDefaultTextStyle = compositionLocalOf { TextStyle.Default }
 val LocalButtonStyle = compositionLocalOf { ButtonStyle() }
 val LocalOptionButtonStyle = compositionLocalOf { OptionButtonStyle() }
@@ -25,6 +28,28 @@ val LocalNavigationBarStyle = staticCompositionLocalOf { NavigationBarStyle() }
 val LocalNavigationHeaderStyle = staticCompositionLocalOf { NavigationHeaderStyle() }
 val LocalTimelineItemStyle = staticCompositionLocalOf { TimelineItemStyle() }
 
+/**
+ * The current theme values, read inside [ControlResellTheme]: `ControlResellTheme.colors.primary`,
+ * `ControlResellTheme.typography.p`, `ControlResellTheme.motion.md`...
+ *
+ * Values that change with the theme are here. Values that never change are constants: [Spacing] and [Radius].
+ */
+object ControlResellTheme {
+
+    val colors: ControlResellColorScheme
+        @Composable @ReadOnlyComposable get() = LocalColorScheme.current
+
+    val typography: ControlResellTypography
+        @Composable @ReadOnlyComposable get() = LocalTypography.current
+
+    val elevation: ControlResellElevation
+        @Composable @ReadOnlyComposable get() = LocalElevation.current
+
+    val motion: ControlResellMotion
+        @Composable @ReadOnlyComposable get() = LocalMotion.current
+
+}
+
 @Composable
 fun ControlResellTheme(
     colors: ControlResellColorScheme = if (isSystemInDarkTheme()) DarkColorScheme else LightColorScheme,
@@ -36,6 +61,8 @@ fun ControlResellTheme(
     ) {
         CompositionLocalProvider(
             LocalTypography provides Typography,
+            LocalElevation provides DarkElevation,
+            LocalMotion provides ControlResellMotion(),
         ) {
             CompositionLocalProvider(
                 LocalDefaultTextStyle provides LocalTypography.current.p,

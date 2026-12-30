@@ -42,7 +42,7 @@ fun OptionButton(
 
     val underlayAlpha by animateFloatAsState(
         targetValue = if (pressed) 0.1f else 0f,
-        animationSpec = tween(durationMillis = if (pressed) 120 else 240),
+        animationSpec = tween(durationMillis = if (pressed) ControlResellTheme.motion.xs else ControlResellTheme.motion.md),
         label = "underlayAnim"
     )
 
@@ -68,9 +68,9 @@ fun OptionButton(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s8),
                 modifier = Modifier.padding(
-                    horizontal = style.horizontalPadding + (if (text != null) 4.dp else 0.dp),
+                    horizontal = style.horizontalPadding + (if (text != null) Spacing.s4 else 0.dp),
                     vertical = style.verticalPadding,
                 )
             ) {
@@ -93,7 +93,7 @@ fun OptionButton(
                     text = text,
                     color = baseTextColor,
                     style = style.textStyle,
-                    modifier = Modifier.padding(vertical = 2.dp),
+                    modifier = Modifier.padding(vertical = Spacing.s2),
                 )
 
                 afterText?.invoke(baseTextColor)
@@ -109,12 +109,12 @@ fun OptionButton(
 
         if (label != null) Text(
             text = label,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = Spacing.s6),
             style = style.textStyle,
             textAlign = TextAlign.Center
         )
 
-        if (iconLabel != null) iconLabel(Modifier.padding(top = 6.dp))
+        if (iconLabel != null) iconLabel(Modifier.padding(top = Spacing.s6))
 
         if (badgeCount != null && badgeCount > 0) Box(
             modifier = Modifier

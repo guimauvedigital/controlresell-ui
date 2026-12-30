@@ -35,12 +35,12 @@ fun Button(
 
     val bgColor by animateColorAsState(
         targetValue = if (pressed) style.underlayColor else style.backgroundColor,
-        animationSpec = tween(durationMillis = 150)
+        animationSpec = tween(durationMillis = ControlResellTheme.motion.sm)
     )
 
     val opacity by animateFloatAsState(
         targetValue = if (!enabled || loading) 0.5f else 1f,
-        animationSpec = tween(durationMillis = 200)
+        animationSpec = tween(durationMillis = ControlResellTheme.motion.md)
     )
 
     Box(
@@ -55,7 +55,7 @@ fun Button(
                 interactionSource = interactionSource,
                 indication = null, // we use opacity animation instead
             )
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+            .padding(horizontal = Spacing.s24, vertical = Spacing.s12),
         contentAlignment = Alignment.Center
     ) {
         overridingContent?.invoke() ?: Text(

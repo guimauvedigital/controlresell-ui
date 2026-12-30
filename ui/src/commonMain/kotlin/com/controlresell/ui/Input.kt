@@ -53,7 +53,7 @@ fun Input(
             isFocused -> style.focusBorderColor
             else -> style.borderColor
         },
-        animationSpec = tween(durationMillis = 350),
+        animationSpec = tween(durationMillis = ControlResellTheme.motion.lg),
         label = "borderColorAnim"
     )
 
@@ -65,10 +65,10 @@ fun Input(
     Column(modifier) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .border(2.dp, borderColor, RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.md))
+                .border(2.dp, borderColor, RoundedCornerShape(Radius.md))
                 .background(style.backgroundColor)
-                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .padding(horizontal = Spacing.s12, vertical = Spacing.s8)
                 .onFocusChanged { state ->
                     if (state.isFocused && !isFocused) {
                         isFocused = true
@@ -86,7 +86,7 @@ fun Input(
                     if (label != null) Text(
                         text = label,
                         style = style.labelTextStyle,
-                        modifier = Modifier.padding(bottom = 4.dp)
+                        modifier = Modifier.padding(bottom = Spacing.s4)
                     )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -110,7 +110,7 @@ fun Input(
                         if (inputStringSuffix != null) Text(
                             text = inputStringSuffix,
                             style = style.textStyle,
-                            modifier = Modifier.padding(start = 4.dp)
+                            modifier = Modifier.padding(start = Spacing.s4)
                         )
 
                         if (onClear != null && value.isNotEmpty()) Icon(
@@ -129,13 +129,13 @@ fun Input(
         if (errorMessage != null) Text(
             text = errorMessage,
             color = LocalColorScheme.current.error,
-            modifier = Modifier.padding(top = 4.dp)
+            modifier = Modifier.padding(top = Spacing.s4)
         )
 
         if (successMessage != null) Text(
             text = successMessage,
             color = LocalColorScheme.current.success,
-            modifier = Modifier.padding(top = 4.dp)
+            modifier = Modifier.padding(top = Spacing.s4)
         )
     }
 

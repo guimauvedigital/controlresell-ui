@@ -29,7 +29,7 @@ fun Switch(
     val width = 50.dp
     val height = 30.dp
     val knobSize = 26.dp
-    val padding = 2.dp
+    val padding = Spacing.s2
 
     val trackColor by animateColorAsState(
         targetValue = if (value) LocalColorScheme.current.primary else Jet,
@@ -63,7 +63,7 @@ fun Switch(
         }
 
         if (label != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.s8))
             label(
                 TextStyle(
                     fontSize = 14.sp,

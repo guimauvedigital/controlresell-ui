@@ -101,8 +101,8 @@ fun <T> DropdownMenu(
             Column(
                 modifier = Modifier
                     .width(optionContainerWidth?.dp ?: 300.dp)
-                    .background(optionContainerBackgroundColor, RoundedCornerShape(8.dp))
-                    .padding(8.dp)
+                    .background(optionContainerBackgroundColor, RoundedCornerShape(Radius.md))
+                    .padding(Spacing.s8)
                     .animateContentSize()
             ) {
                 title?.let { Text(text = it, style = LocalTypography.current.h5) }
@@ -114,7 +114,7 @@ fun <T> DropdownMenu(
                         placeholder = stringResource(Res.string.dropdown_menu_search),
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(Spacing.s4))
                 }
 
                 if (maxSelection != null) Text(
@@ -130,7 +130,7 @@ fun <T> DropdownMenu(
 
                 if (filteredOptions.isEmpty()) Text(
                     text = stringResource(Res.string.dropdown_menu_no_items),
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(Spacing.s16),
                     color = Color.Gray
                 ) else LazyColumn {
                     items(
@@ -153,7 +153,7 @@ fun <T> DropdownMenu(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 4.dp)
+                                .padding(vertical = Spacing.s4)
                                 .clickable {
                                     when {
                                         isBlocked -> onBlockedItemPressed?.invoke(item)
@@ -210,7 +210,7 @@ fun <T> DropdownMenu(
                             Text(
                                 text = itemLabel(item),
                                 color = mainColor,
-                                modifier = Modifier.padding(vertical = 8.dp)
+                                modifier = Modifier.padding(vertical = Spacing.s8)
                             )
                             if (isPopular) OptionButton(
                                 text = stringResource(Res.string.dropdown_menu_popular),

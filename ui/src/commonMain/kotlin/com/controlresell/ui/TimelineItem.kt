@@ -36,7 +36,7 @@ fun TimelineItem(
     val pressed by interactionSource.collectIsPressedAsState()
     val alpha by animateFloatAsState(
         targetValue = if (pressed) 0.75f else 1f,
-        animationSpec = tween(durationMillis = if (pressed) 100 else 150)
+        animationSpec = tween(durationMillis = if (pressed) ControlResellTheme.motion.xs else ControlResellTheme.motion.sm)
     )
 
     Row(
@@ -58,7 +58,7 @@ fun TimelineItem(
                 style = style.timeTextStyle,
                 modifier = Modifier
                     .width(70.dp)
-                    .padding(end = 12.dp)
+                    .padding(end = Spacing.s12)
             )
         }
 
@@ -92,7 +92,7 @@ fun TimelineItem(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 12.dp)
+                .padding(start = Spacing.s12)
         ) {
             Text(
                 text = title,
@@ -100,7 +100,7 @@ fun TimelineItem(
             )
 
             if (subtitle != null) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(Spacing.s4))
                 Text(
                     text = subtitle,
                     style = style.subtitleTextStyle

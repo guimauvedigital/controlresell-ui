@@ -36,7 +36,7 @@ fun Checkbox(
 
     val borderColor = if (value) LocalColorScheme.current.primary else Color.White.copy(alpha = 0.2f)
     val backgroundColor = if (value) LocalColorScheme.current.primary else Color.Transparent
-    val cornerRadius = if (shape == CheckboxShape.Square) 4.dp else 100.dp
+    val cornerRadius = if (shape == CheckboxShape.Square) Radius.xs else 100.dp
     val alpha = if (enabled) 1f else 0.4f
 
     Row(
@@ -60,7 +60,7 @@ fun Checkbox(
                 )
                 .then(
                     Modifier
-                        .padding(2.dp)
+                        .padding(Spacing.s2)
                         .background(
                             color = Color.Transparent,
                             shape = if (shape == CheckboxShape.Square) RoundedCornerShape(cornerRadius) else CircleShape
@@ -86,7 +86,7 @@ fun Checkbox(
         }
 
         if (label != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.s8))
             label(
                 TextStyle(
                     fontSize = 14.sp,
