@@ -3,6 +3,7 @@ package com.controlresell.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 
 @Immutable
 data class ButtonStyle(
@@ -14,19 +15,23 @@ data class ButtonStyle(
 val PrimaryButtonStyle
     @Composable get() = ButtonStyle(
         backgroundColor = LocalColorScheme.current.primary,
-        underlayColor = AndroidGreen,
-        textColor = Color(0xFF111111)
+        underlayColor = LocalColorScheme.current.primaryPressed,
+        textColor = LocalColorScheme.current.onPrimary,
     )
 
-val PrimaryTransparentButtonStyle = ButtonStyle(
-    backgroundColor = Color(0x30BFF05F), // rgba(191,238,97,0.16)
-    underlayColor = Color(0x1AA5D641),  // rgba(165,214,65,0.10)
-    textColor = Color(0xFFBFF05F)
-)
+val PrimaryTransparentButtonStyle
+    @Composable get() = ButtonStyle(
+        backgroundColor = LocalColorScheme.current.primaryContainer,
+        underlayColor = LocalColorScheme.current.primaryPressed.copy(alpha = 0.1f),
+        textColor = LocalColorScheme.current.primaryContent,
+    )
 
+/**
+ * The inverse of the screen: white on a dark background, near black on a light one.
+ */
 val SecondaryButtonStyle
     @Composable get() = ButtonStyle(
-        backgroundColor = White,
-        underlayColor = ChineseSilver,
-        textColor = LocalColorScheme.current.background
+        backgroundColor = LocalColorScheme.current.onBackground,
+        underlayColor = lerp(LocalColorScheme.current.onBackground, LocalColorScheme.current.background, 0.2f),
+        textColor = LocalColorScheme.current.background,
     )

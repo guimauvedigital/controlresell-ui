@@ -46,8 +46,9 @@ fun OptionButton(
         label = "underlayAnim"
     )
 
-    val baseColor = if (enabled) style.backgroundColor else Gray
-    val baseTextColor = if (enabled) style.textColor else LocalColorScheme.current.onBackgroundVariant
+    val baseColor = if (enabled) style.backgroundColor else LocalColorScheme.current.onSurfaceVariant
+    // Disabled: the screen color on the secondary grey, so that the text stays readable in both themes.
+    val baseTextColor = if (enabled) style.textColor else LocalColorScheme.current.background
 
     Column(
         modifier = modifier,
@@ -81,7 +82,7 @@ fun OptionButton(
                         Icon(
                             it,
                             contentDescription = null,
-                            tint = style.textColor,
+                            tint = baseTextColor,
                             modifier = Modifier.height(style.iconSize)
                         )
                     }
@@ -103,7 +104,7 @@ fun OptionButton(
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .background(Color.White.copy(alpha = underlayAlpha))
+                    .background(LocalColorScheme.current.onSurface.copy(alpha = underlayAlpha))
             )
         }
 
@@ -121,13 +122,13 @@ fun OptionButton(
                 .offset(x = 12.dp, y = (-12).dp)
                 .size(20.dp)
                 .clip(CircleShape)
-                .background(Color.Red),
+                .background(LocalColorScheme.current.error),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = badgeCount.toString(),
                 style = style.textStyle,
-                color = White
+                color = Color.White
             )
         }
     }

@@ -8,12 +8,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.storytale.story
 
 val Input by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         var value by parameter("Input text")
         val placeholder by parameter("Hint text")
         val label by parameter<String?>(null)
@@ -33,7 +34,9 @@ val Input by story {
 }
 
 val Checkbox by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Checkbox")
         var checked by parameter(false)
         val enabled by parameter(true)
@@ -73,7 +76,9 @@ val Checkbox by story {
 }
 
 val Switch by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Switch")
         var checked by parameter(false)
         val enabled by parameter(true)
@@ -105,7 +110,9 @@ data class DemoOption(
 )
 
 val DropdownMenu by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val maxSelection by parameter(2)
         val enableSearch by parameter(false)
         val forceAtLeastOneSelection by parameter(true)
@@ -130,6 +137,7 @@ val DropdownMenu by story {
             )
         }
         var searchQuery by remember { mutableStateOf("") }
+        val colors = ControlResellTheme.colors
 
         DropdownMenu(
             expanded = expanded,
@@ -156,7 +164,7 @@ val DropdownMenu by story {
                 println("Blocked item pressed: ${blocked.label}")
             },
             getColorForSelection = { value, _ ->
-                if (value.isPopular) Color.Green else Color.White
+                if (value.isPopular) colors.success else colors.onSurface
             },
             modifier = Modifier.padding(16.dp)
         )
@@ -164,7 +172,9 @@ val DropdownMenu by story {
 }
 
 val ActivityIndicator by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val size by parameter(40)
         val segmentCount by parameter(8)
         val animationDuration by parameter(1000)

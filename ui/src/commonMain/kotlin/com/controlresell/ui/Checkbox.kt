@@ -34,7 +34,7 @@ fun Checkbox(
     label: (@Composable (TextStyle) -> Unit)? = null,
 ) {
 
-    val borderColor = if (value) LocalColorScheme.current.primary else Color.White.copy(alpha = 0.2f)
+    val borderColor = if (value) LocalColorScheme.current.primary else LocalColorScheme.current.outlineVariant
     val backgroundColor = if (value) LocalColorScheme.current.primary else Color.Transparent
     val cornerRadius = if (shape == CheckboxShape.Square) Radius.xs else 100.dp
     val alpha = if (enabled) 1f else 0.4f
@@ -79,7 +79,7 @@ fun Checkbox(
                 if (shape == CheckboxShape.Square) Icon(
                     imageVector = PhosphorIcons.Bold.Check,
                     contentDescription = stringResource(Res.string.checkbox_checked),
-                    tint = LocalColorScheme.current.background,
+                    tint = LocalColorScheme.current.onPrimary,
                     modifier = Modifier.size(15.dp)
                 )
             }
@@ -90,7 +90,7 @@ fun Checkbox(
             label(
                 TextStyle(
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = LocalColorScheme.current.onSurfaceVariant
                 )
             )
         }

@@ -20,7 +20,9 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.storytale.story
 
 val Foundations by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val sample by parameter("Stock 1 234,50 €")
 
         val spacings = listOf(

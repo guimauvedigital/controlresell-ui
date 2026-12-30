@@ -18,8 +18,9 @@ data class InputStyle(
 val DefaultInputStyle
     @Composable get() = InputStyle(
         backgroundColor = LocalColorScheme.current.surface,
-        borderColor = LocalColorScheme.current.surface,
-        focusBorderColor = DavysGray,
+        // A white field on a white card needs a border in the light theme; the dark field keeps its own surface as border.
+        borderColor = if (LocalColorScheme.current.isDark) LocalColorScheme.current.surface else LocalColorScheme.current.outline,
+        focusBorderColor = LocalColorScheme.current.onSurfaceVariant,
         textStyle = LocalTypography.current.p,
         labelTextStyle = LocalTypography.current.label,
         placeholderTextStyle = LocalTypography.current.p.copy(color = LocalColorScheme.current.onSurfaceVariant),

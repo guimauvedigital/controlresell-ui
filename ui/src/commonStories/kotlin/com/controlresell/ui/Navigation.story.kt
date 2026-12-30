@@ -19,7 +19,9 @@ import com.adamglin.phosphoricons.fill.TrendUp
 import org.jetbrains.compose.storytale.story
 
 val NavigationHeader by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val title by parameter("Title")
         val showBackButton by parameter(true)
 
@@ -35,7 +37,9 @@ val NavigationHeader by story {
 }
 
 val NavigationBar by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         var selectedIndex by remember { mutableStateOf(0) }
 
         NavigationBar {
@@ -77,7 +81,9 @@ val NavigationBar by story {
 }
 
 val NavigationInScaffold by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         var selectedIndex by remember { mutableStateOf(0) }
 
         Scaffold(

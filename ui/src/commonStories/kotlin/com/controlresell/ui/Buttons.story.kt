@@ -16,7 +16,9 @@ import com.adamglin.phosphoricons.bold.Sliders
 import org.jetbrains.compose.storytale.story
 
 val Button by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Main Button")
         val enabled by parameter(true)
 
@@ -47,7 +49,9 @@ val Button by story {
 }
 
 val OptionButton by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Option Button")
         val enabled by parameter(true)
 
@@ -155,7 +159,9 @@ val OptionButton by story {
 }
 
 val Badge by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Default")
 
         Column(
@@ -163,20 +169,20 @@ val Badge by story {
             modifier = Modifier.padding(16.dp)
         ) {
             Badge(
-                color = ForestGreen,
+                color = LocalColorScheme.current.success,
                 text = text,
             )
             Badge(
-                color = PrincetonOrange,
+                color = LocalColorScheme.current.warning,
                 text = text,
             )
             Badge(
-                color = ForestGreen,
+                color = LocalColorScheme.current.success,
                 text = text,
                 style = RoundedBadgeStyle,
             )
             Badge(
-                color = PrincetonOrange,
+                color = LocalColorScheme.current.warning,
                 text = text,
                 style = RoundedBadgeStyle,
             )

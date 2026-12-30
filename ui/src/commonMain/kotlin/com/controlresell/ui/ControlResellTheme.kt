@@ -12,7 +12,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 
-val LocalColorScheme = compositionLocalOf { ControlResellColorScheme() }
+val LocalColorScheme = compositionLocalOf { DarkColorScheme }
 val LocalTypography = compositionLocalOf { ControlResellTypography() }
 val LocalElevation = staticCompositionLocalOf { DarkElevation }
 val LocalMotion = staticCompositionLocalOf { ControlResellMotion() }
@@ -50,9 +50,16 @@ object ControlResellTheme {
 
 }
 
+/**
+ * Applies the ControlResell theme to [content].
+ *
+ * The theme follows the system by default. Pass [darkTheme] to force a mode, for example
+ * `ControlResellTheme(darkTheme = true) { … }` for a host that is dark only.
+ */
 @Composable
 fun ControlResellTheme(
-    colors: ControlResellColorScheme = if (isSystemInDarkTheme()) DarkColorScheme else LightColorScheme,
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    colors: ControlResellColorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
     content: @Composable () -> Unit,
 ) {
 
@@ -61,7 +68,7 @@ fun ControlResellTheme(
     ) {
         CompositionLocalProvider(
             LocalTypography provides Typography,
-            LocalElevation provides DarkElevation,
+            LocalElevation provides if (colors.isDark) DarkElevation else LightElevation,
             LocalMotion provides ControlResellMotion(),
         ) {
             CompositionLocalProvider(

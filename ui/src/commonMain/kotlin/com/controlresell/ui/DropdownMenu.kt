@@ -2,6 +2,7 @@ package com.controlresell.ui
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -57,7 +58,7 @@ fun <T> DropdownMenu(
     onBlockedItemPressed: ((T) -> Unit)? = null,
     getColorForSelection: ((T, Int) -> Color)? = null,
     optionContainerWidth: Int? = null,
-    optionContainerBackgroundColor: Color = Color.Black,
+    optionContainerBackgroundColor: Color = ControlResellTheme.elevation.level3.surface,
 ) {
 
     var toggleSize by remember { mutableStateOf(IntSize(0, 0)) }
@@ -101,7 +102,15 @@ fun <T> DropdownMenu(
             Column(
                 modifier = Modifier
                     .width(optionContainerWidth?.dp ?: 300.dp)
-                    .background(optionContainerBackgroundColor, RoundedCornerShape(Radius.md))
+                    .elevated(
+                        ControlResellTheme.elevation.level3.copy(surface = optionContainerBackgroundColor),
+                        RoundedCornerShape(Radius.md),
+                    )
+                    // The light shadow is soft, so a white list on a white card also gets an outline.
+                    .then(
+                        if (LocalColorScheme.current.isDark) Modifier
+                        else Modifier.border(1.dp, LocalColorScheme.current.outline, RoundedCornerShape(Radius.md))
+                    )
                     .padding(Spacing.s8)
                     .animateContentSize()
             ) {
@@ -131,7 +140,7 @@ fun <T> DropdownMenu(
                 if (filteredOptions.isEmpty()) Text(
                     text = stringResource(Res.string.dropdown_menu_no_items),
                     modifier = Modifier.padding(Spacing.s16),
-                    color = Color.Gray
+                    color = LocalColorScheme.current.onSurfaceVariant
                 ) else LazyColumn {
                     items(
                         items = filteredOptions,
@@ -142,12 +151,12 @@ fun <T> DropdownMenu(
                         val isSelected = selectionState.selected.contains(item)
                         val isExcluded = selectionState.excluded.contains(item)
                         val mainColor = when {
-                            isBlocked -> Color.Gray
+                            isBlocked -> LocalColorScheme.current.onSurfaceVariant
                             isSelected -> getColorForSelection?.invoke(item, selectionState.selected.indexOf(item))
-                                ?: Color.White
+                                ?: LocalColorScheme.current.onSurface
 
-                            isExcluded -> Error
-                            else -> Color.White
+                            isExcluded -> LocalColorScheme.current.error
+                            else -> LocalColorScheme.current.onSurface
                         }
 
                         Row(
@@ -215,8 +224,8 @@ fun <T> DropdownMenu(
                             if (isPopular) OptionButton(
                                 text = stringResource(Res.string.dropdown_menu_popular),
                                 style = StatusOptionButtonStyle.copy(
-                                    backgroundColor = SuccessOpacity16,
-                                    textColor = Success
+                                    backgroundColor = LocalColorScheme.current.success.container(),
+                                    textColor = LocalColorScheme.current.success
                                 )
                             )
                             if (isSelected || isExcluded) Icon(

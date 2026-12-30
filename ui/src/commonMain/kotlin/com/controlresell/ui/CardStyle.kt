@@ -19,8 +19,6 @@ data class SkeletonPlaceholder(
 )
 
 val NoRadius = 0.dp
-@Deprecated("Use Radius.md", ReplaceWith("Radius.md", "com.controlresell.ui.Radius"))
-val RoundedRadius = Radius.md
 
 @Immutable
 data class RoundedCorners(
@@ -105,7 +103,7 @@ data class CardStyle(
 val DefaultCardStyle
     @Composable get() = CardStyle(
         backgroundColor = LocalColorScheme.current.surface,
-        borderColor = Jet,
+        borderColor = LocalColorScheme.current.outline,
         borderWidth = 0.dp,
         roundedCorners = FullRoundedCorners,
         borderVisibility = NoBorders,
@@ -115,7 +113,7 @@ val DefaultCardStyle
 val BorderedCardStyle
     @Composable get() = CardStyle(
         backgroundColor = LocalColorScheme.current.surface,
-        borderColor = Jet,
+        borderColor = LocalColorScheme.current.outline,
         borderWidth = 2.dp,
         roundedCorners = NoRoundedCorners,
         borderVisibility = FullBorders,

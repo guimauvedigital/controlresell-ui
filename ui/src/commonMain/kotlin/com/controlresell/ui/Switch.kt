@@ -32,7 +32,7 @@ fun Switch(
     val padding = Spacing.s2
 
     val trackColor by animateColorAsState(
-        targetValue = if (value) LocalColorScheme.current.primary else Jet,
+        targetValue = if (value) LocalColorScheme.current.primary else LocalColorScheme.current.surfaceHigh,
         label = "trackColor"
     )
     val knobOffset by animateDpAsState(
@@ -67,7 +67,7 @@ fun Switch(
             label(
                 TextStyle(
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = LocalColorScheme.current.onSurfaceVariant
                 )
             )
         }

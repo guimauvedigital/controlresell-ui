@@ -1,5 +1,6 @@
 package com.controlresell.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -19,22 +20,30 @@ data class BannerStyle(
     val iconSize: Dp = 24.dp,
 )
 
-val WarningBannerStyle = BannerStyle(
-    color = PrincetonOrange,
-    icon = PhosphorIcons.Regular.WarningCircle,
-)
+val WarningBannerStyle
+    @Composable get() = BannerStyle(
+        color = LocalColorScheme.current.warning,
+        icon = PhosphorIcons.Regular.WarningCircle,
+    )
 
-val ErrorBannerStyle = BannerStyle(
-    color = TerraCotta,
-    icon = PhosphorIcons.Regular.Warning,
-)
+val ErrorBannerStyle
+    @Composable get() = BannerStyle(
+        color = LocalColorScheme.current.error,
+        icon = PhosphorIcons.Regular.Warning,
+    )
 
-val SuccessBannerStyle = BannerStyle(
-    color = Inchworm,
-    icon = PhosphorIcons.Regular.CheckCircle,
-)
+/**
+ * Success banners use the brand green ([ControlResellColorScheme.primaryContent]), as in 0.4.0, rather than the
+ * [ControlResellColorScheme.success] green of status chips.
+ */
+val SuccessBannerStyle
+    @Composable get() = BannerStyle(
+        color = LocalColorScheme.current.primaryContent,
+        icon = PhosphorIcons.Regular.CheckCircle,
+    )
 
-val InfoBannerStyle = BannerStyle(
-    color = RoyalBlue,
-    icon = PhosphorIcons.Regular.Info,
-)
+val InfoBannerStyle
+    @Composable get() = BannerStyle(
+        color = LocalColorScheme.current.info,
+        icon = PhosphorIcons.Regular.Info,
+    )
