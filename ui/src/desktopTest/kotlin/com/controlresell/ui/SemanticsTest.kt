@@ -267,7 +267,7 @@ class SemanticsTest {
             .assert(SemanticsMatcher("long click labelled Rename") { it.config.getOrNull(SemanticsActions.OnLongClick)?.label == "Rename" })
         long.performTouchInput { longClick() }
         assertEquals(1, longClicks)
-        // A touch shorter than a long press does nothing, and the card is not left pressed.
+        // A touch shorter than a long press does nothing.
         long.performTouchInput { click() }
         assertEquals(1, longClicks)
         // On a keyboard, Enter on the focused card runs its only action.

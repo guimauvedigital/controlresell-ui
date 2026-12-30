@@ -148,16 +148,29 @@ private fun Modifier.longClickOnly(
 ): Modifier {
     val action by rememberUpdatedState(onLongClickAction)
     val haptics = LocalHapticFeedback.current
+    // The activation key pressed on this card: its release runs the action, never a release alone.
+    var pressedKey by remember { mutableStateOf<Key?>(null) }
     return this
         .semantics(mergeDescendants = true) {
             if (enabled) onLongClick(label = label) { action(); true } else disabled()
         }
         .focusable(enabled, interactionSource)
         .onKeyEvent { event ->
-            if (enabled && event.type == KeyEventType.KeyUp && event.key in ActivationKeys) {
-                action()
-                true
-            } else false
+            if (!enabled || event.key !in ActivationKeys) return@onKeyEvent false
+            when (event.type) {
+                KeyEventType.KeyDown -> {
+                    pressedKey = event.key
+                    true
+                }
+
+                KeyEventType.KeyUp -> if (pressedKey == event.key) {
+                    pressedKey = null
+                    action()
+                    true
+                } else false
+
+                else -> false
+            }
         }
         .pointerInput(enabled) {
             if (enabled) detectTapGestures(
