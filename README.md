@@ -6,6 +6,8 @@ Compose Multiplatform component library of ControlResell (Android, iOS, desktop,
 implementation("com.controlresell:ui:0.4.0") // then wrap your app in ControlResellTheme { }
 ```
 
+From 0.5.0, `ControlResellTheme` follows the system's light or dark mode; pass `darkTheme = true` (or `false`) to force one. Components read color roles through `ControlResellTheme.colors`.
+
 ```
 ./gradlew build             # build and test every target
 ./gradlew desktopStoriesRun # the stories (also jsBrowserStoriesDevelopmentRun, wasmJsBrowserStoriesDevelopmentRun)

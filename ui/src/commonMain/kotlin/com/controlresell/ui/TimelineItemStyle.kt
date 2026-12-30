@@ -25,7 +25,7 @@ val DefaultTimelineItemStyle: TimelineItemStyle
         val typography = LocalTypography.current
 
         return TimelineItemStyle(
-            dotColor = colorScheme.primary,
+            dotColor = colorScheme.primaryContent,
             lineColor = colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
             dotSize = 12.dp,
             lineWidth = 2.dp,

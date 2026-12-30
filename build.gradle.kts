@@ -11,7 +11,7 @@ plugins {
 
 // Base version, the one published to Maven Central. The private pkg registry gets "<base>-dev.<yyyyMMddHHmm>" (UTC)
 // when -PpkgDev is passed, so that development versions never collide with a Central release or with each other.
-val baseVersion = "0.4.0"
+val baseVersion = "0.5.0"
 val pkgDev = providers.gradleProperty("pkgDev").orNull.let { it != null && it != "false" }
 val pkgDevStamp = java.time.LocalDateTime.now(java.time.ZoneOffset.UTC)
     .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMddHHmm"))

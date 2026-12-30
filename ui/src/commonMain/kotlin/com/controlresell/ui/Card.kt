@@ -99,7 +99,7 @@ fun Card(
                                 .height(skeleton.height ?: layoutSize.height.toDp())
                         }
                     )
-                    .background(Color.Gray.copy(alpha = 0.3f), RoundedCornerShape(Radius.xs))
+                    .background(LocalColorScheme.current.onSurfaceVariant.copy(alpha = 0.3f), RoundedCornerShape(Radius.xs))
             )
         }
 

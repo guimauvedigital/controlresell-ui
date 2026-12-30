@@ -57,7 +57,7 @@ fun <T> DropdownMenu(
     onBlockedItemPressed: ((T) -> Unit)? = null,
     getColorForSelection: ((T, Int) -> Color)? = null,
     optionContainerWidth: Int? = null,
-    optionContainerBackgroundColor: Color = Color.Black,
+    optionContainerBackgroundColor: Color = ControlResellTheme.elevation.level3.surface,
 ) {
 
     var toggleSize by remember { mutableStateOf(IntSize(0, 0)) }
@@ -131,7 +131,7 @@ fun <T> DropdownMenu(
                 if (filteredOptions.isEmpty()) Text(
                     text = stringResource(Res.string.dropdown_menu_no_items),
                     modifier = Modifier.padding(Spacing.s16),
-                    color = Color.Gray
+                    color = LocalColorScheme.current.onSurfaceVariant
                 ) else LazyColumn {
                     items(
                         items = filteredOptions,
@@ -142,12 +142,12 @@ fun <T> DropdownMenu(
                         val isSelected = selectionState.selected.contains(item)
                         val isExcluded = selectionState.excluded.contains(item)
                         val mainColor = when {
-                            isBlocked -> Color.Gray
+                            isBlocked -> LocalColorScheme.current.onSurfaceVariant
                             isSelected -> getColorForSelection?.invoke(item, selectionState.selected.indexOf(item))
-                                ?: Color.White
+                                ?: LocalColorScheme.current.onSurface
 
-                            isExcluded -> Error
-                            else -> Color.White
+                            isExcluded -> LocalColorScheme.current.error
+                            else -> LocalColorScheme.current.onSurface
                         }
 
                         Row(
@@ -215,8 +215,8 @@ fun <T> DropdownMenu(
                             if (isPopular) OptionButton(
                                 text = stringResource(Res.string.dropdown_menu_popular),
                                 style = StatusOptionButtonStyle.copy(
-                                    backgroundColor = SuccessOpacity16,
-                                    textColor = Success
+                                    backgroundColor = LocalColorScheme.current.success.container(),
+                                    textColor = LocalColorScheme.current.success
                                 )
                             )
                             if (isSelected || isExcluded) Icon(

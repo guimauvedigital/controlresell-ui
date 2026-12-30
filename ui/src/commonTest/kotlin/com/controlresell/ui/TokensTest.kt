@@ -32,10 +32,8 @@ class TokensTest {
     }
 
     @Test
-    @Suppress("DEPRECATION")
-    fun roundedRadiusKeepsItsValue() {
-        assertEquals(8.dp, RoundedRadius)
-        assertEquals(RoundedCorners(8.dp, 8.dp, 8.dp, 8.dp), FullRoundedCorners)
+    fun fullRoundedCornersUseRadiusMd() {
+        assertEquals(RoundedCorners(Radius.md, Radius.md, Radius.md, Radius.md), FullRoundedCorners)
     }
 
     @Test

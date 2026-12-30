@@ -19,7 +19,7 @@ val DefaultInputStyle
     @Composable get() = InputStyle(
         backgroundColor = LocalColorScheme.current.surface,
         borderColor = LocalColorScheme.current.surface,
-        focusBorderColor = DavysGray,
+        focusBorderColor = LocalColorScheme.current.onSurfaceVariant,
         textStyle = LocalTypography.current.p,
         labelTextStyle = LocalTypography.current.label,
         placeholderTextStyle = LocalTypography.current.p.copy(color = LocalColorScheme.current.onSurfaceVariant),

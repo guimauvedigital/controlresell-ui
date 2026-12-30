@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
  * One depth level: the surface color it draws, and an optional shadow under it.
  *
  * In the dark theme, depth comes from the surface tone and only floating content (level 3) has a shadow.
+ * In the light theme, surfaces are white over a light gray background, with a soft shadow.
  */
 @Immutable
 data class ElevationLevel(
@@ -38,17 +39,34 @@ data class ControlResellElevation(
 )
 
 val DarkElevation = ControlResellElevation(
-    level0 = ElevationLevel(surface = ChineseBlack),
-    level1 = ElevationLevel(surface = EerieBlack),
-    level2 = ElevationLevel(surface = CharlestonGreen),
+    level0 = ElevationLevel(surface = DarkColorScheme.background),
+    level1 = ElevationLevel(surface = DarkColorScheme.surfaceLow),
+    level2 = ElevationLevel(surface = DarkColorScheme.surface),
     level3 = ElevationLevel(
-        surface = Jet,
+        surface = DarkColorScheme.surfaceHigh,
         shadow = Shadow(
             radius = 10.dp,
             color = Black.copy(alpha = 0.5f),
             offset = DpOffset(0.dp, 4.dp),
         ),
     ),
+)
+
+/**
+ * The light theme marks depth with white surfaces and a soft gray shadow, the one of the web app.
+ */
+private val LightShadow = Shadow(
+    radius = 10.dp,
+    color = Color(0xFF808080).copy(alpha = 0.05f),
+    spread = (-3).dp,
+    offset = DpOffset(0.dp, 4.dp),
+)
+
+val LightElevation = ControlResellElevation(
+    level0 = ElevationLevel(surface = LightColorScheme.background),
+    level1 = ElevationLevel(surface = LightColorScheme.surface, shadow = LightShadow),
+    level2 = ElevationLevel(surface = LightColorScheme.surface, shadow = LightShadow),
+    level3 = ElevationLevel(surface = LightColorScheme.surface, shadow = LightShadow),
 )
 
 /**

@@ -8,7 +8,9 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.storytale.story
 
 val Card by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Text")
 
         Column(
@@ -36,7 +38,9 @@ val Card by story {
 }
 
 val MenuItem by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val text by parameter("Text")
         val actionText by parameter("ActionText")
 
@@ -71,7 +75,9 @@ val MenuItem by story {
 }
 
 val Banner by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val title by parameter("Banner Title")
         val description by parameter("This is a banner description")
 
@@ -104,7 +110,9 @@ val Banner by story {
 }
 
 val Timeline by story {
-    ControlResellTheme {
+    val dark by parameter(true)
+
+    ControlResellTheme(darkTheme = dark) {
         val title by parameter("Create a services site 2015-09-01")
         val subtitle by parameter("22 secondes")
         val time by parameter("18:12:44")

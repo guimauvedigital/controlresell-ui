@@ -18,8 +18,8 @@ data class NavigationBarStyle(
 val DefaultNavigationBarStyle
     @Composable get() = NavigationBarStyle(
         backgroundColor = LocalColorScheme.current.background.copy(alpha = 0.45f),
-        textColor = PhilippineSilver,
-        selectedTextColor = LocalColorScheme.current.primary,
+        textColor = LocalColorScheme.current.onBackgroundVariant,
+        selectedTextColor = LocalColorScheme.current.primaryContent,
         iconSize = 28.dp,
         blurRadius = 20.dp,
     )
